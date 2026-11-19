@@ -1,7 +1,8 @@
 import AccountClient from '@shared/pairql/account';
 import type { PqlError } from '@shared/pairql';
 import type { ClientAuth } from '@shared/pairql/src/account';
-import { getToken } from './auth';
+import { getAccountId, getToken } from './auth';
+import { flowTelemetry } from './telemetry';
 
 export const apiEndpoint = getApiEndpoint();
 
@@ -25,6 +26,7 @@ function prepareRequest(init: RequestInit, auth: ClientAuth): PqlError | null {
       };
     }
     headers[`X-AccountToken`] = token;
+    Object.assign(headers, flowTelemetry.headers(getAccountId()));
   }
   return null;
 }

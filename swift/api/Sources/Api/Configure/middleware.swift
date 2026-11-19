@@ -36,6 +36,8 @@ private func corsMiddleware(_ app: Application) -> CORSMiddleware {
       .xDashboardUrl,
       .xAdminToken,
       .xAccountToken,
+      .init("X-AccountSessionId"),
+      .init("X-AccountPageVisitId"),
       .xSuperAdminToken,
       .xMacAppToken,
       .xAppVersion,

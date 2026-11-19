@@ -26,6 +26,9 @@ struct RouteTelemetry: Codable, Sendable {
   var userAgent: String?
   var numRequestBytes: Int?
   var numResponseBytes: Int?
+  var accountSessionId: UUID?
+  var accountPageVisitId: UUID?
+  var requestStartedAt: Date?
   var createdAt = Date()
 
   init(
@@ -44,6 +47,9 @@ struct RouteTelemetry: Codable, Sendable {
     userAgent: String? = nil,
     numRequestBytes: Int? = nil,
     numResponseBytes: Int? = nil,
+    accountSessionId: UUID? = nil,
+    accountPageVisitId: UUID? = nil,
+    requestStartedAt: Date? = nil,
   ) {
     self.id = id
     self.kind = kind
@@ -60,5 +66,8 @@ struct RouteTelemetry: Codable, Sendable {
     self.userAgent = userAgent
     self.numRequestBytes = numRequestBytes
     self.numResponseBytes = numResponseBytes
+    self.accountSessionId = accountSessionId
+    self.accountPageVisitId = accountPageVisitId
+    self.requestStartedAt = requestStartedAt
   }
 }

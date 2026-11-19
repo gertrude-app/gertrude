@@ -13,6 +13,7 @@ struct Context: ResolverContext {
   let dashboardUrl: String
   let ipAddress: String?
   let telemetry: TelemetryBag
+  var accountFlow: AccountFlowContext?
 
   @Dependency(\.db) var db
   @Dependency(\.env) var env
@@ -133,7 +134,7 @@ enum PairQLRoute: Equatable, RouteResponder {
       return Response(status: .notFound)
     }
 
-    let ctx = Context(
+    var ctx = Context(
       requestId: req.id,
       dashboardUrl: req.dashboardUrl,
       ipAddress: req.ipAddress,
@@ -143,6 +144,9 @@ enum PairQLRoute: Equatable, RouteResponder {
     let start = Date()
     do {
       let route = try PairQLRoute.router.parse(requestData)
+      if case .account(.authed) = route {
+        ctx.accountFlow = AccountFlowContext(request: req)
+      }
       let output = try await PairQLRoute.respond(to: route, in: ctx)
       let duration = Date().timeIntervalSince(start)
       logOperation(route, req, duration)
@@ -301,6 +305,9 @@ private func recordTelemetry(
     userAgent: request.headers.first(name: .userAgent).map(truncateUserAgent),
     numRequestBytes: request.body.data?.readableBytes,
     numResponseBytes: numResponseBytes,
+    accountSessionId: context.telemetry.parentId == nil ? nil : context.accountFlow?.sessionId,
+    accountPageVisitId: context.telemetry.parentId == nil ? nil : context.accountFlow?.pageVisitId,
+    requestStartedAt: start,
   )
   Task {
     do {

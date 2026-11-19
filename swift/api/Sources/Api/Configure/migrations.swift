@@ -130,6 +130,7 @@ extension Configure {
     app.migrations.add(AddStripeSubscriptionCancelAt())
     app.migrations.add(AddClaimLinkOpens())
     app.migrations.add(RemoveParentAccountSiteBeta())
+    app.migrations.add(AddAccountFlowCorrelation())
   }
 }
 
