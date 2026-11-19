@@ -59,10 +59,12 @@ describe(`Account flow correlation`, () => {
       },
     } as unknown as Storage;
     const firstTab = new FlowTelemetry(storage);
-    firstTab.commitNavigation(`first`);
+    const firstVisit = firstTab.commitNavigation(`first`, `account-a`, `/people`, 0);
     const first = firstTab.headers(`account-a`, 0);
     const reloaded = new FlowTelemetry(storage);
-    reloaded.commitNavigation(`first`);
+    const secondVisit = reloaded.commitNavigation(`first`, `account-a`, `/people`, 1);
+    expect(secondVisit?.sequence).toBe(2);
+    expect(secondVisit?.eventId).not.toBe(firstVisit?.eventId);
     const second = reloaded.headers(`account-a`, 1);
     expect(second[`X-AccountSessionId`]).toBe(first[`X-AccountSessionId`]);
     expect(second[`X-AccountPageVisitId`]).not.toBe(first[`X-AccountPageVisitId`]);

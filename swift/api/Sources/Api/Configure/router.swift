@@ -40,6 +40,13 @@ public extension Configure {
 
     app.on(
       .POST,
+      "account-page-visits",
+      body: .collect(maxSize: "2kb"),
+      use: AccountPageVisitsRoute.handler(_:),
+    )
+
+    app.on(
+      .POST,
       "pairql", ":domain", ":operation",
       body: .collect(maxSize: "512kb"),
       use: PairQLRoute.handler(_:),

@@ -131,6 +131,7 @@ extension Configure {
     app.migrations.add(AddClaimLinkOpens())
     app.migrations.add(RemoveParentAccountSiteBeta())
     app.migrations.add(AddAccountFlowCorrelation())
+    app.migrations.add(CreateAccountPageVisits())
   }
 }
 
