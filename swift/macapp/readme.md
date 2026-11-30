@@ -2,6 +2,9 @@
 
 ## Release notes
 
+- `2.9.9` (new downloads only, 11/30/26)
+  - onboarding and app copy point to the new Gertrude account site
+  - raise minimum macOS to 12 Monterey, drop Big Sur
 - `2.9.8` (stable, 11/11/26)
   - fix an issue onboarding a second user causing skip of app configuration
   - some documentation updates for Golden Gate
