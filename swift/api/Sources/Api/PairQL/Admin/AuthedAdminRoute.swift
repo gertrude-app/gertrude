@@ -28,6 +28,8 @@ enum AuthedAdminRoute: PairRoute {
   case getPairqlTelemetrySummary(GetPairqlTelemetrySummary.Input)
   case getRecentPairqlErrors(GetRecentPairqlErrors.Input)
   case getParentRecentTelemetry(GetParentRecentTelemetry.Input)
+  case getAccountSessions(GetAccountSessions.Input)
+  case getAccountSessionTimeline(GetAccountSessionTimeline.Input)
 
   nonisolated(unsafe) static let router = OneOf {
     Route(.case(Self.subscriptionsOverview)) {
@@ -120,6 +122,14 @@ enum AuthedAdminRoute: PairRoute {
       Operation(GetRecentPairqlErrors.self)
       Body(.input(GetRecentPairqlErrors.self))
     }
+    Route(.case(Self.getAccountSessions)) {
+      Operation(GetAccountSessions.self)
+      Body(.input(GetAccountSessions.self, dateDecodingStrategy: .iso8601))
+    }
+    Route(.case(Self.getAccountSessionTimeline)) {
+      Operation(GetAccountSessionTimeline.self)
+      Body(.input(GetAccountSessionTimeline.self, dateDecodingStrategy: .iso8601))
+    }
     Route(.case(Self.getParentRecentTelemetry)) {
       Operation(GetParentRecentTelemetry.self)
       Body(.input(GetParentRecentTelemetry.self))
@@ -204,6 +214,12 @@ extension AuthedAdminRoute: RouteResponder {
       return try await self.respond(with: output)
     case .getRecentPairqlErrors(let input):
       let output = try await GetRecentPairqlErrors.resolve(with: input, in: context)
+      return try await self.respond(with: output)
+    case .getAccountSessions(let input):
+      let output = try await GetAccountSessions.resolve(with: input, in: context)
+      return try await self.respond(with: output)
+    case .getAccountSessionTimeline(let input):
+      let output = try await GetAccountSessionTimeline.resolve(with: input, in: context)
       return try await self.respond(with: output)
     case .getParentRecentTelemetry(let input):
       let output = try await GetParentRecentTelemetry.resolve(with: input, in: context)

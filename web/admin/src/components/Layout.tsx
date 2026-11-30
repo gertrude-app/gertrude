@@ -35,11 +35,15 @@ const Layout: React.FC<LayoutProps> = ({ children, onLogout }) => {
   const navLinks = [
     { to: `/`, label: `Home`, icon: HomeIcon },
     { to: `/parents`, label: `Parents`, icon: UsersIcon },
-    { to: `/pairql-telemetry`, label: `Telemetry`, icon: BellIcon },
+    { to: `/telemetry`, label: `Telemetry`, icon: BellIcon },
   ];
 
   const isActive = (path: string): boolean => {
     if (path === `/`) return location.pathname === `/`;
+    if (path === `/telemetry`)
+      return [`/telemetry`, `/pairql-telemetry`, `/account-sessions`].includes(
+        location.pathname,
+      );
     return location.pathname.startsWith(path);
   };
 

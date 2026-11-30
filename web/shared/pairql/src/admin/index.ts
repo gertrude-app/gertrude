@@ -4,6 +4,8 @@ export * from './pairs/AppNamingStats';
 export * from './pairs/AppRatings';
 export * from './pairs/CohortAnalysis';
 export * from './pairs/DeleteParent';
+export * from './pairs/GetAccountSessions';
+export * from './pairs/GetAccountSessionTimeline';
 export * from './pairs/GetIdentifiedAppsForAdmin';
 export * from './pairs/GetPairqlTelemetrySummary';
 export * from './pairs/GetParentRecentTelemetry';

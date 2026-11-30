@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout';
+import AccountSessions from './pages/AccountSessions';
 import AppNaming from './pages/AppNaming';
 import AppNamingDetail from './pages/AppNamingDetail';
 import AppNamingScan from './pages/AppNamingScan';
@@ -17,6 +18,7 @@ import ParentDetail from './pages/ParentDetail';
 import ParentsList from './pages/ParentsList';
 import PodcastInstallDetail from './pages/PodcastInstallDetail';
 import PodcastInstallsList from './pages/PodcastInstallsList';
+import Telemetry from './pages/Telemetry';
 import VerifyToken from './pages/VerifyToken';
 
 const App: React.FC = () => {
@@ -69,6 +71,8 @@ const App: React.FC = () => {
         <Route path="/parents" element={<ParentsList />} />
         <Route path="/parents/:id" element={<ParentDetail />} />
         <Route path="/pairql-telemetry" element={<PairqlTelemetry />} />
+        <Route path="/telemetry" element={<Telemetry />} />
+        <Route path="/account-sessions" element={<AccountSessions />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Layout>
