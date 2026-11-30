@@ -8,6 +8,7 @@ struct AppStoreSyncJob: AsyncScheduledJob {
   @Dependency(\.db) var db
   @Dependency(\.env) var env
   @Dependency(\.slack) var slack
+  @Dependency(\.logger) var logger
   @Dependency(\.appStoreConnect) var appStoreConnect
 
   func run(context: QueueContext) async throws {
@@ -50,6 +51,11 @@ struct AppStoreSyncJob: AsyncScheduledJob {
         }
       }
 
+    } catch AppStoreConnectError.requiredAgreementMissingOrExpired {
+      self.logger
+        .warning(
+          "Skipping reviews for \(app.marketingName): required App Store agreement missing or expired",
+        )
     } catch {
       await self.slack
         .error("Failed to sync reviews for \(app.marketingName): \(error)")

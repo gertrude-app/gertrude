@@ -85,13 +85,16 @@ private func fetchAllReviews(appId: String, token: String) async throws -> [Cust
   decoder.dateDecodingStrategy = .iso8601
 
   while let url = nextUrl {
-    let (data, _) = try await HTTP.get(
+    let (data, httpResponse) = try await HTTP.get(
       url,
       headers: [
         "Authorization": "Bearer \(token)",
         "Content-Type": "application/json",
       ],
     )
+    if AppStoreConnectError.isMissingAgreement(data, statusCode: httpResponse.statusCode) {
+      throw AppStoreConnectError.requiredAgreementMissingOrExpired
+    }
     let response = try decoder.decode(ReviewsResponse.self, from: data)
 
     for item in response.data {
@@ -171,6 +174,24 @@ private struct ITunesLookupResponse: Codable {
 
 enum AppStoreConnectError: Error {
   case noResults
+  case requiredAgreementMissingOrExpired
+
+  static func isMissingAgreement(_ data: Data, statusCode: Int) -> Bool {
+    guard statusCode == 403,
+          let response = try? JSONDecoder().decode(ErrorResponse.self, from: data),
+          !response.errors.isEmpty else { return false }
+    return response.errors.allSatisfy {
+      $0.code == "FORBIDDEN.REQUIRED_AGREEMENTS_MISSING_OR_EXPIRED"
+    }
+  }
+
+  private struct ErrorResponse: Decodable {
+    var errors: [Entry]
+
+    struct Entry: Decodable {
+      var code: String
+    }
+  }
 }
 
 extension AppStoreConnectClient: TestDependencyKey {
