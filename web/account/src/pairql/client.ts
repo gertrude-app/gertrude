@@ -1,5 +1,6 @@
 import AccountClient from '@shared/pairql/account';
-import type { PqlError } from '@shared/pairql';
+import type { RequestContext } from './telemetry';
+import type { PqlError, Result } from '@shared/pairql';
 import type { ClientAuth } from '@shared/pairql/src/account';
 import { getAccountId, getToken } from './auth';
 import { flowTelemetry } from './telemetry';
@@ -8,7 +9,35 @@ export const apiEndpoint = getApiEndpoint();
 
 export const liveClient = new AccountClient(apiEndpoint, prepareRequest);
 
-function prepareRequest(init: RequestInit, auth: ClientAuth): PqlError | null {
+export function clientForLoader(preload: boolean, navigationKey?: string): AccountClient {
+  const context = flowTelemetry.captureRequest(
+    getAccountId(),
+    preload ? `preload` : `navigation`,
+    navigationKey,
+  );
+  return clientWithContext(context);
+}
+
+export function runAccountMutation<T, V>(
+  fn: (arg: V, client: AccountClient) => Promise<Result<T, PqlError>>,
+  arg: V,
+): Promise<Result<T, PqlError>> {
+  const context = flowTelemetry.captureRequest(getAccountId(), `mutation`);
+  const client = clientWithContext(context);
+  return flowTelemetry.runRequest(context, () => fn(arg, client));
+}
+
+function clientWithContext(context: RequestContext | undefined): AccountClient {
+  return new AccountClient(apiEndpoint, (init, auth) =>
+    prepareRequest(init, auth, context),
+  );
+}
+
+function prepareRequest(
+  init: RequestInit,
+  auth: ClientAuth,
+  context?: RequestContext,
+): PqlError | null {
   const headers = init.headers as Record<string, string>;
 
   if (!apiEndpoint.startsWith(`https://api.`)) {
@@ -26,7 +55,7 @@ function prepareRequest(init: RequestInit, auth: ClientAuth): PqlError | null {
       };
     }
     headers[`X-AccountToken`] = token;
-    Object.assign(headers, flowTelemetry.headers(getAccountId()));
+    Object.assign(headers, flowTelemetry.requestHeaders(getAccountId(), context));
   }
   return null;
 }

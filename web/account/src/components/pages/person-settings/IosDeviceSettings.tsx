@@ -39,19 +39,22 @@ const IosDeviceSettings: React.FC<Props> = ({
     },
   });
   const updateProfile = useMutation(
-    async ({
-      profileSettings,
-      controls,
-    }: {
-      profileSettings: ProfileDraft;
-      controls?: ExtendedControlsDraft;
-    }) => {
-      const result = await liveClient.updateIosDeviceProfileSettings({
+    async (
+      {
+        profileSettings,
+        controls,
+      }: {
+        profileSettings: ProfileDraft;
+        controls?: ExtendedControlsDraft;
+      },
+      client,
+    ) => {
+      const result = await client.updateIosDeviceProfileSettings({
         deviceId,
         ...profileSettings,
       });
       if (result.isError || !controls) return result;
-      return liveClient.saveExtendedSupervisionControls({
+      return client.saveExtendedSupervisionControls({
         deviceId,
         controls: extendedControlsInput(controls),
       });

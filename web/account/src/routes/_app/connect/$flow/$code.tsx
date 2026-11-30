@@ -13,7 +13,7 @@ import SupervisionSetupPage from '#/components/pages/devices/SupervisionSetupPag
 import { podcastsSubscriptionRunway } from '#/components/person-settings/podcastsSubscriptionRunway';
 import { planGateLabel } from '#/lib/billing';
 import { appForConnectFlow, gertrudeApps } from '#/lib/gertrudeApps';
-import { apiEndpoint, liveClient } from '#/pairql/client';
+import { apiEndpoint, clientForLoader, liveClient } from '#/pairql/client';
 import { Key } from '#/pairql/keys';
 import { useMutation } from '#/pairql/mutation';
 import { useQuery } from '#/pairql/query';
@@ -453,13 +453,21 @@ export const Route = createFileRoute(`/_app/connect/$flow/$code`)({
     checkout: search.checkout,
     sessionId: search.session_id,
   }),
-  loader: async ({ params, deps: { checkout, sessionId }, context, cause }) => {
+  loader: async ({
+    params,
+    deps: { checkout, sessionId },
+    context,
+    cause,
+    preload,
+    location,
+  }) => {
     if (cause === `preload` || !checkout || !sessionId) {
       return { checkoutError: undefined };
     }
 
+    const client = clientForLoader(preload, location.state.__TSR_key ?? location.href);
     if (checkout === `canceled`) {
-      void liveClient.handleAccountCheckoutCancel({ stripeCheckoutSessionId: sessionId });
+      void client.handleAccountCheckoutCancel({ stripeCheckoutSessionId: sessionId });
       throw redirect({
         to: `/connect/$flow/$code`,
         params,
@@ -468,7 +476,7 @@ export const Route = createFileRoute(`/_app/connect/$flow/$code`)({
       });
     }
 
-    const result = await liveClient.handleAccountCheckoutSuccess({
+    const result = await client.handleAccountCheckoutSuccess({
       stripeCheckoutSessionId: sessionId,
     });
     if (result.error) {

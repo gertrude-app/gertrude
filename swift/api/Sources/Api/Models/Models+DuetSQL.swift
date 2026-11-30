@@ -16,6 +16,7 @@ extension ReportIdentityTransition.Kind: @retroactive PostgresRawBindable {}
 extension StripeSubscription.StripeStatus: PostgresRawBindable {}
 extension BillingIdentity.TrialEmailLifecycle: PostgresRawBindable {}
 extension RouteTelemetry.Result: PostgresRawBindable {}
+extension RouteTelemetry.RequestKind: PostgresRawBindable {}
 extension SiteFormSubmission.Form: PostgresRawBindable {}
 extension SiteFormSubmission.App: PostgresRawBindable {}
 

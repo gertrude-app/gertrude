@@ -9,7 +9,26 @@ final class AccountFlowTelemetryTests: ApiTestCase, @unchecked Sendable {
   func testValidatesCorrelationHeaders() {
     let session = "b0a2355e-78e6-4e16-9b75-dd6d5b0cf066"
     let page = "45faa4cf-c28d-4afd-b47c-247c7875b837"
-    let context = AccountFlowContext(sessionId: session, pageVisitId: page)
+    let context = AccountFlowContext(
+      sessionId: session, pageVisitId: page, requestKind: "query", groupId: page,
+      attempt: "2", clientTimestamp: "1700000000000", sequence: "7",
+    )
+    XCTAssertEqual(context?.requestKind, .query)
+    XCTAssertEqual(context?.groupId, UUID(uuidString: page))
+    XCTAssertEqual(context?.attempt, 2)
+    XCTAssertEqual(context?.sequence, 7)
+    XCTAssertEqual(context?.clientTimestamp, Date(timeIntervalSince1970: 1_700_000_000))
+    for invalid in ["0", "-1", "2147483648", String(repeating: "9", count: 1000), "not-a-value"] {
+      let context = AccountFlowContext(
+        sessionId: session, pageVisitId: nil, requestKind: invalid, groupId: invalid,
+        attempt: invalid, clientTimestamp: invalid, sequence: invalid,
+      )
+      XCTAssertNil(context?.requestKind)
+      XCTAssertNil(context?.groupId)
+      XCTAssertNil(context?.attempt)
+      XCTAssertNil(context?.sequence)
+      XCTAssertNil(context?.clientTimestamp)
+    }
     XCTAssertEqual(context?.sessionId, UUID(uuidString: session))
     XCTAssertEqual(context?.pageVisitId, UUID(uuidString: page))
     XCTAssertNil(AccountFlowContext(sessionId: nil, pageVisitId: page))
@@ -43,6 +62,11 @@ final class AccountFlowTelemetryTests: ApiTestCase, @unchecked Sendable {
           req.headers.add(name: tokenHeader, value: token.uuidString)
           req.headers.add(name: "X-AccountSessionId", value: session.uuidString)
           req.headers.add(name: "X-AccountPageVisitId", value: page.uuidString)
+          req.headers.add(name: "X-AccountRequestKind", value: "navigation")
+          req.headers.add(name: "X-AccountRequestGroupId", value: page.uuidString)
+          req.headers.add(name: "X-AccountRequestAttempt", value: "2")
+          req.headers.add(name: "X-AccountClientTimestamp", value: "1700000000000")
+          req.headers.add(name: "X-AccountClientSequence", value: "7")
         },
         afterResponse: { (_: XCTHTTPResponse) async throws in },
       )
@@ -55,6 +79,14 @@ final class AccountFlowTelemetryTests: ApiTestCase, @unchecked Sendable {
       let row = try XCTUnwrap(rows.first)
       XCTAssertEqual(row.accountSessionId, correlated ? session : nil)
       XCTAssertEqual(row.accountPageVisitId, correlated ? page : nil)
+      XCTAssertEqual(row.accountRequestKind, correlated ? .navigation : nil)
+      XCTAssertEqual(row.accountRequestGroupId, correlated ? page : nil)
+      XCTAssertEqual(row.accountRequestAttempt, correlated ? 2 : nil)
+      XCTAssertEqual(row.accountClientSequence, correlated ? 7 : nil)
+      XCTAssertEqual(
+        row.accountClientTimestamp,
+        correlated ? Date(timeIntervalSince1970: 1_700_000_000) : nil,
+      )
       XCTAssertNotNil(row.requestStartedAt)
       if correlated {
         XCTAssertEqual(row.parentId, parent.model.id)

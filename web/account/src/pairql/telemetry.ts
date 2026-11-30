@@ -12,12 +12,27 @@ export type PageVisit = {
 
 type Session = { id: string; accountId: string; lastActive: number; sequence: number };
 
+export type RequestKind =
+  `query` | `background` | `mutation` | `navigation` | `preload` | `unscoped`;
+
+export type RequestContext = {
+  session: Session;
+  pageVisitId?: string;
+  kind: RequestKind;
+  groupId: string;
+  attempt: number;
+  generation: number;
+};
+
 export class FlowTelemetry {
   private session: Session | null = null;
+  private generation = 0;
   private pageId: string | undefined;
   private locationKey: string | undefined;
   private navigating = true;
-  private preloads = 0;
+  private pendingNavigation?: { key: string; pageId: string };
+  private activeRequest?: RequestContext;
+  private queryRequests = new WeakMap<object, RequestContext>();
 
   constructor(private storage?: Storage) {
     try {
@@ -49,9 +64,11 @@ export class FlowTelemetry {
   }
 
   reset(): void {
+    this.generation++;
     this.session = null;
     this.pageId = undefined;
     this.locationKey = undefined;
+    this.pendingNavigation = undefined;
     try {
       this.storage?.removeItem(STORAGE_KEY);
     } catch {
@@ -59,8 +76,12 @@ export class FlowTelemetry {
     }
   }
 
-  beginNavigation(): void {
+  beginNavigation(key?: string): void {
     this.navigating = true;
+    if (key === this.locationKey) this.pendingNavigation = undefined;
+    if (key && key !== this.locationKey && key !== this.pendingNavigation?.key) {
+      this.pendingNavigation = { key, pageId: crypto.randomUUID() };
+    }
   }
 
   commitNavigation(
@@ -69,11 +90,16 @@ export class FlowTelemetry {
     route?: string | null,
     now = Date.now(),
   ): PageVisit | null {
+    if (this.pendingNavigation && this.pendingNavigation.key !== key) return null;
     this.navigating = false;
-    if (key === this.locationKey) return null;
+    if (key === this.locationKey) {
+      this.pendingNavigation = undefined;
+      return null;
+    }
     if (accountId && route) this.headers(accountId, now);
     this.locationKey = key;
-    this.pageId = crypto.randomUUID();
+    this.pageId = this.pendingNavigation?.pageId ?? crypto.randomUUID();
+    this.pendingNavigation = undefined;
     if (!accountId || !route || !this.session) return null;
     this.session.sequence++;
     this.persistSession();
@@ -87,10 +113,84 @@ export class FlowTelemetry {
     };
   }
 
-  beginPreload(): () => void {
-    this.preloads++;
-    return () => {
-      this.preloads--;
+  captureRequest(
+    accountId: string | null,
+    kind: RequestKind,
+    navigationKey?: string,
+    now = Date.now(),
+  ): RequestContext | undefined {
+    if (!accountId) return undefined;
+    const headers = this.headers(accountId, now);
+    if (!this.session) return undefined;
+    const pageVisitId =
+      kind === `navigation`
+        ? this.pendingNavigation?.key === navigationKey
+          ? this.pendingNavigation?.pageId
+          : navigationKey === this.locationKey
+            ? headers[`X-AccountPageVisitId`]
+            : undefined
+        : kind === `query` || kind === `mutation`
+          ? headers[`X-AccountPageVisitId`]
+          : undefined;
+    return {
+      session: this.session,
+      pageVisitId,
+      kind,
+      groupId: crypto.randomUUID(),
+      attempt: 1,
+      generation: this.generation,
+    };
+  }
+
+  runRequest<T>(context: RequestContext | undefined, fn: () => T): T {
+    const previous = this.activeRequest;
+    this.activeRequest = context;
+    try {
+      return fn();
+    } finally {
+      this.activeRequest = previous;
+    }
+  }
+
+  runQuery<T>(
+    query: object,
+    failureCount: number,
+    accountId: string | null,
+    background: boolean,
+    fn: () => T,
+  ): T {
+    let context = failureCount > 0 ? this.queryRequests.get(query) : undefined;
+    if (context) {
+      context.attempt = failureCount + 1;
+    } else {
+      context = this.captureRequest(accountId, background ? `background` : `query`);
+      if (context) this.queryRequests.set(query, context);
+    }
+    return this.runRequest(context, fn);
+  }
+
+  requestHeaders(
+    accountId: string | null,
+    context = this.activeRequest,
+    now = Date.now(),
+  ): Record<string, string> {
+    context ??= this.captureRequest(accountId, `unscoped`, undefined, now);
+    if (
+      !context ||
+      context.session.accountId !== accountId ||
+      context.generation !== this.generation
+    )
+      return {};
+    context.session.sequence++;
+    if (context.session === this.session) this.persistSession();
+    return {
+      'X-AccountSessionId': context.session.id,
+      ...(context.pageVisitId ? { 'X-AccountPageVisitId': context.pageVisitId } : {}),
+      'X-AccountRequestKind': context.kind,
+      'X-AccountRequestGroupId': context.groupId,
+      'X-AccountRequestAttempt': `${context.attempt}`,
+      'X-AccountClientTimestamp': `${now}`,
+      'X-AccountClientSequence': `${context.session.sequence}`,
     };
   }
 
@@ -106,15 +206,13 @@ export class FlowTelemetry {
       now < this.session.lastActive
     ) {
       this.session = { id: crypto.randomUUID(), accountId, lastActive: now, sequence: 0 };
-      this.pageId = crypto.randomUUID();
+      this.pageId = undefined;
     }
     this.session.lastActive = now;
     this.persistSession();
     return {
       'X-AccountSessionId': this.session.id,
-      ...(!this.navigating && this.preloads === 0 && this.pageId
-        ? { 'X-AccountPageVisitId': this.pageId }
-        : {}),
+      ...(!this.navigating && this.pageId ? { 'X-AccountPageVisitId': this.pageId } : {}),
     };
   }
 

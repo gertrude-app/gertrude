@@ -35,7 +35,9 @@ export function createRouter(queryClient: QueryClient): Router<typeof routeTree>
       return accountId && token ? { accountId, token } : null;
     },
   );
-  router.subscribe(`onBeforeNavigate`, () => flowTelemetry.beginNavigation());
+  router.subscribe(`onBeforeLoad`, ({ toLocation }) => {
+    flowTelemetry.beginNavigation(toLocation.state.__TSR_key ?? toLocation.href);
+  });
   router.subscribe(`onResolved`, ({ toLocation }) => {
     try {
       const visit = flowTelemetry.commitNavigation(
@@ -48,15 +50,6 @@ export function createRouter(queryClient: QueryClient): Router<typeof routeTree>
       return;
     }
   });
-  const preloadRoute = router.preloadRoute.bind(router);
-  router.preloadRoute = async (...args) => {
-    const endPreload = flowTelemetry.beginPreload();
-    try {
-      return await preloadRoute(...args);
-    } finally {
-      endPreload();
-    }
-  };
   return router;
 }
 

@@ -132,6 +132,7 @@ extension Configure {
     app.migrations.add(RemoveParentAccountSiteBeta())
     app.migrations.add(AddAccountFlowCorrelation())
     app.migrations.add(CreateAccountPageVisits())
+    app.migrations.add(AddAccountRequestContext())
   }
 }
 

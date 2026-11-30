@@ -3,12 +3,16 @@ import { createFileRoute, redirect } from '@tanstack/react-router';
 import React from 'react';
 import CheckoutResultPage from '#/components/pages/settings/CheckoutResultPage';
 import { pairingReturnPath } from '#/lib/authRedirect';
-import { liveClient } from '#/pairql/client';
+import { clientForLoader } from '#/pairql/client';
 import { Key } from '#/pairql/keys';
 
 const CheckoutSuccessRoute: React.FC = () => {
   const { error } = Route.useLoaderData();
-  return <CheckoutResultPage status="error" message={error} />;
+  return error ? (
+    <CheckoutResultPage status="error" message={error} />
+  ) : (
+    <CheckoutResultPage status="loading" />
+  );
 };
 
 export const Route = createFileRoute(`/_app/settings/billing/checkout-success`)({
@@ -17,12 +21,14 @@ export const Route = createFileRoute(`/_app/settings/billing/checkout-success`)(
       typeof search[`session_id`] === `string` ? search[`session_id`] : undefined,
   }),
   loaderDeps: ({ search }) => ({ sessionId: search.session_id }),
-  loader: async ({ deps: { sessionId }, context }) => {
+  loader: async ({ deps: { sessionId }, context, preload, location }) => {
+    if (preload) return { error: undefined };
+    const client = clientForLoader(preload, location.state.__TSR_key ?? location.href);
     if (!sessionId) {
       return { error: `The checkout session is missing.` };
     }
 
-    const result = await liveClient.handleAccountCheckoutSuccess({
+    const result = await client.handleAccountCheckoutSuccess({
       stripeCheckoutSessionId: sessionId,
     });
     if (result.error) {

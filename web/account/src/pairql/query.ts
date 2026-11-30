@@ -5,7 +5,9 @@ import {
 } from '@tanstack/react-query';
 import type { QueryKey } from './keys';
 import type { PqlError, Result } from '@shared/pairql';
-import type { UseQueryOptions, UseQueryResult } from '@tanstack/react-query';
+import type { QueryClient, UseQueryOptions, UseQueryResult } from '@tanstack/react-query';
+import { getAccountId } from './auth';
+import { flowTelemetry } from './telemetry';
 
 type QueryOptions<T> = Omit<UseQueryOptions<T, PqlError>, `queryKey` | `queryFn`>;
 
@@ -20,9 +22,10 @@ export function useQuery<T>(
   fn: () => Promise<Result<T, PqlError>>,
   options: QueryOptions<T> = {},
 ): UseQueryResult<T, PqlError> {
+  const queryClient = useQueryClient();
   return useReactQuery<T, PqlError>({
     queryKey: key.segments,
-    queryFn: async () => (await fn()).valueOrThrow(),
+    queryFn: accountQueryFn(queryClient, key, fn),
     ...options,
   });
 }
@@ -30,13 +33,35 @@ export function useQuery<T>(
 export function useQueries<T>(
   definitions: QueryDefinition<T>[],
 ): UseQueryResult<T, PqlError>[] {
+  const queryClient = useQueryClient();
   return useReactQueries({
     queries: definitions.map(({ key, fn, options }) => ({
       queryKey: key.segments,
-      queryFn: async () => (await fn()).valueOrThrow(),
+      queryFn: accountQueryFn(queryClient, key, fn),
       ...options,
     })),
   });
+}
+
+export function accountQueryFn<T>(
+  queryClient: QueryClient,
+  key: QueryKey<T>,
+  fn: () => Promise<Result<T, PqlError>>,
+): () => Promise<T> {
+  return async () => {
+    const query = queryClient
+      .getQueryCache()
+      .find({ queryKey: key.segments, exact: true });
+    return (
+      await flowTelemetry.runQuery(
+        query ?? fn,
+        query?.state.fetchFailureCount ?? 0,
+        getAccountId(),
+        (query?.state.dataUpdatedAt ?? 0) > 0,
+        fn,
+      )
+    ).valueOrThrow();
+  };
 }
 
 export function useOptimism(): {

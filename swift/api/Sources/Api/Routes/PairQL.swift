@@ -290,6 +290,7 @@ private func recordTelemetry(
 ) {
   let operation = request.parameters.get("operation") ?? ""
   let durationMs = Int(Date().timeIntervalSince(start) * 1000)
+  let flow = context.telemetry.parentId == nil ? nil : context.accountFlow
   let row = RouteTelemetry(
     kind: "pairql",
     requestId: context.requestId,
@@ -305,9 +306,14 @@ private func recordTelemetry(
     userAgent: request.headers.first(name: .userAgent).map(truncateUserAgent),
     numRequestBytes: request.body.data?.readableBytes,
     numResponseBytes: numResponseBytes,
-    accountSessionId: context.telemetry.parentId == nil ? nil : context.accountFlow?.sessionId,
-    accountPageVisitId: context.telemetry.parentId == nil ? nil : context.accountFlow?.pageVisitId,
+    accountSessionId: flow?.sessionId,
+    accountPageVisitId: flow?.pageVisitId,
     requestStartedAt: start,
+    accountRequestKind: flow?.requestKind,
+    accountRequestGroupId: flow?.groupId,
+    accountRequestAttempt: flow?.attempt,
+    accountClientTimestamp: flow?.clientTimestamp,
+    accountClientSequence: flow?.sequence,
   )
   Task {
     do {
