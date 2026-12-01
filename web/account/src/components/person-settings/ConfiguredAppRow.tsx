@@ -12,6 +12,7 @@ import {
 import { EllipsisIcon, TrashIcon, TriangleAlertIcon, XIcon } from 'lucide-react';
 import React from 'react';
 import type { Schedule } from '#/components/types';
+import type { ScheduleLabels } from '#/components/utils';
 import ScheduleButton, { ScheduleEditor } from './ScheduleButton';
 import { formatSchedule } from '#/components/utils';
 
@@ -21,6 +22,7 @@ interface Props {
     appIconUrl?: string;
     schedule?: Schedule;
   };
+  scheduleLabels: ScheduleLabels;
   onRemove?: () => void;
   setSchedule?: (schedule?: Schedule) => void;
   sourceLabel?: string;
@@ -30,6 +32,7 @@ interface Props {
 
 const ConfiguredAppRow: React.FC<Props> = ({
   app,
+  scheduleLabels,
   onRemove,
   setSchedule,
   sourceLabel,
@@ -56,7 +59,9 @@ const ConfiguredAppRow: React.FC<Props> = ({
         <Text variant="bodyStrong">{app.name}</Text>
         <HStack gap={2} wrap>
           {app.schedule && (
-            <Text variant="captionSubtle">{formatSchedule(app.schedule)}</Text>
+            <Text variant="captionSubtle">
+              {formatSchedule(app.schedule, scheduleLabels)}
+            </Text>
           )}
           {ineffective ? (
             <Badge size="small" color="yellow" icon={TriangleAlertIcon}>
@@ -74,7 +79,11 @@ const ConfiguredAppRow: React.FC<Props> = ({
     {setSchedule && onRemove ? (
       <>
         <HStack gap={2} hideBelow="sm">
-          <ScheduleButton schedule={app.schedule} setSchedule={setSchedule} />
+          <ScheduleButton
+            schedule={app.schedule}
+            setSchedule={setSchedule}
+            labels={scheduleLabels}
+          />
           <Button
             type="button"
             ariaLabel={`Remove ${app.name}`}
@@ -97,7 +106,11 @@ const ConfiguredAppRow: React.FC<Props> = ({
               />
             }
           >
-            <ScheduleEditor schedule={app.schedule} setSchedule={setSchedule} />
+            <ScheduleEditor
+              schedule={app.schedule}
+              setSchedule={setSchedule}
+              labels={scheduleLabels}
+            />
             <div className="mx-1 pt-1">
               <Divider />
               <DropdownMenuItem

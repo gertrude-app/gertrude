@@ -15,6 +15,10 @@ import {
   keychains,
   weekdaySchedule,
 } from '#/components/storybook/fixtures';
+import {
+  blockedAppScheduleLabels,
+  unrestrictedAppScheduleLabels,
+} from '#/components/utils';
 
 const noop = (): void => {};
 
@@ -72,6 +76,7 @@ export const Cards = {
             appIconUrl: `/example-app-icons/minecraft.webp`,
             schedule: weekdaySchedule,
           }}
+          scheduleLabels={blockedAppScheduleLabels}
           setSchedule={noop}
           onRemove={noop}
         />
@@ -80,6 +85,7 @@ export const Cards = {
             name: `Khan Academy`,
             appIconUrl: `/example-app-icons/khan-academy.webp`,
           }}
+          scheduleLabels={unrestrictedAppScheduleLabels}
           sourceLabel="School"
         />
       </StorySection>
