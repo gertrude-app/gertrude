@@ -13,7 +13,10 @@ const visit: PageVisit = {
 };
 const credentials = { accountId: `account-a`, token: `token-a` };
 
-afterEach(() => vi.useRealTimers());
+afterEach(() => {
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+});
 
 describe(`page visit recording`, () => {
   test(`records cached navigation once and keeps visit and request IDs aligned`, () => {
@@ -74,6 +77,26 @@ describe(`page visit recording`, () => {
 });
 
 describe(`page visit delivery`, () => {
+  test(`delivers with the default browser fetch without an invalid receiver`, async () => {
+    vi.useFakeTimers();
+    const send = vi.fn<typeof fetch>(function (this: unknown) {
+      if (this !== undefined && this !== globalThis) {
+        throw new TypeError(`Illegal invocation`);
+      }
+      return Promise.resolve(new Response(null, { status: 204 }));
+    });
+    vi.stubGlobal(`fetch`, send);
+
+    new PageVisitQueue(`/account-page-visits`, () => credentials).enqueue(visit);
+    await vi.runAllTimersAsync();
+
+    expect(send).toHaveBeenCalledTimes(1);
+    expect(send).toHaveBeenCalledWith(
+      `/account-page-visits`,
+      expect.objectContaining({ method: `POST`, body: JSON.stringify(visit) }),
+    );
+  });
+
   test(`retries the same event once without adding correlation headers`, async () => {
     vi.useFakeTimers();
     const send = vi
