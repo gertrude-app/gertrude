@@ -10,7 +10,7 @@ export class PageVisitQueue {
   constructor(
     private endpoint: string,
     private credentials: () => Credentials | null,
-    private send: typeof fetch = fetch,
+    private send: typeof fetch = (input, init) => fetch(input, init),
   ) {}
 
   enqueue(visit: PageVisit): void {
