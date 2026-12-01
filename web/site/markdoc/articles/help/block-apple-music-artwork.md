@@ -52,9 +52,12 @@ automatically when you update.
 
 **If you have a connected Gertrude account** (it's free&mdash;more on that below), you can
 enable the Apple Music block group directly from the
-[parents' website](https://parents.gertrude.app) without touching the app at all:
+[Gertrude account site](https://account.gertrude.app) without touching the app at all. Go
+to **People**, click **Settings** for your child, and choose the **iPhone/iPad** tab. Then
+turn on **Apple Music** under **Blocked Groups** for their device, and click **Save
+Changes**:
 
-{% image src="lockdown-iphone/apple-music-connected.png" alt="Enable Apple Music blocking from the Gertrude parents website" /%}
+{% image src="lockdown-iphone/apple-music-connected.png" alt="The Blocked Groups for a connected iPhone in the Gertrude account site, with an arrow pointing to Apple Music" /%}
 
 **If you don't have a connected account**, the quickest path is to delete the app and
 reinstall it. That sounds more drastic than it is&mdash;there's no stored data to lose.

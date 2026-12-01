@@ -14,7 +14,7 @@ description:
 review your kids’ Mac screenshots, only on the days they’re actually active, so you never
 fall behind.
 
-{% image src="daily-review-reminder-settings.png" alt="The Email reminders settings section with the Daily review reminder toggle switched on" caption="Turn on daily review reminders under <a href='https://parents.gertrude.app/settings'>Settings &rarr; Email reminders</a>" /%}
+{% image src="daily-review-reminder-settings.png" alt="The Email reminders section of the Gertrude account site settings, with the Daily review reminder switch turned on" caption="Turn on daily review reminders under <a href='https://account.gertrude.app/settings/notifications'>Settings</a>" /%}
 
 ## The problem
 
@@ -30,9 +30,9 @@ receive a daily email nudge when you have new and unreviewed screenshots. It's o
 on days when there are new screenshots to review, so you won't get nagged on quiet days or
 when you're already all caught up.
 
-To get started, go to the parents dashboard, click on
-[**Settings**](https://parents.gertrude.app/settings), then find the **Email reminders**
-section, and turn on the daily review reminder.
+To get started, go to the Gertrude account site, click on
+[**Settings**](https://account.gertrude.app/settings/notifications), then find the **Email
+reminders** section, and turn on the daily review reminder.
 
 {% callout type="note" title="Pro tip: get in their heads" %}
 

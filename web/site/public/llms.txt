@@ -8,14 +8,14 @@
 Gertrude was created by Jared Henderson to protect his own children before it
 became a product. The Mac app is the flagship: a deny-by-default internet
 filter paired with optional screenshot and keystroke monitoring, managed by
-parents from a web dashboard. The iPhone/iPad app is a focused tool that plugs
+parents from the Gertrude account site. The iPhone/iPad app is a focused tool that plugs
 holes in Apple's Screen Time — blocking `#images` GIF search in Messages,
 Spotlight image search, Maps business-listing images, and similar loopholes.
 Gertrude Podcasts is a podcast app that lets kids listen to parent-approved shows
 while gating the ability to add new podcasts behind a PIN; it connects to a
-Gertrude parent account for subscription and PIN management. Gertrude Music is
+Gertrude account for subscription and PIN management. Gertrude Music is
 an Apple Music player with no open-ended browsing — kids can only play the
-artists and albums a parent has approved from the dashboard.
+artists and albums a parent has approved from the Gertrude account site.
 
 ## Products
 
@@ -36,14 +36,14 @@ artists and albums a parent has approved from the dashboard.
   guide](https://gertrude.app/help/iphone-ipad/use-blocker-over-18) for details.
 - [Gertrude Podcasts](https://gertrude.app/#podcasts) (formerly Gertrude AM):
   A kid-friendly podcast app where adding new shows requires a parent-set 6-digit PIN.
-  Connects to a Gertrude parent account; free to try for 30 days, then requires at
+  Connects to a Gertrude account; free to try for 30 days, then requires at
   least a Light plan ($10/year for the whole family) to keep adding and updating shows.
 - [Gertrude Music](https://gertrude.app/music): A parent-managed Apple Music
   player for kids, with no open-ended browsing or search. Parents approve
-  artists and albums from the Gertrude dashboard, and the child can only play
+  artists and albums from the Gertrude account site, and the child can only play
   from that approved library. Kids can build their own playlists, but playlist
   membership never grants permission to play music a parent hasn't approved.
-  Connects to a Gertrude parent account; requires at least a Medium plan
+  Connects to a Gertrude account; requires at least a Medium plan
   ($5/month for the whole family) and an active Apple Music subscription on the
   device.
 
@@ -153,13 +153,13 @@ everything below it. Every paid plan covers the whole family, with no ads.
   Windows supervision tool.
 - [Block album artwork in Apple Music on iPhone or iPad](https://gertrude.app/help/iphone-ipad/block-apple-music-artwork):
   Enable Gertrude Blocker’s Apple Music block group during setup or from a connected
-  Gertrude parent account.
+  Gertrude account.
 - [Fix a Screen Time conflict with Gertrude's Mac filter](https://gertrude.app/help/mac/screen-time-filter-conflict):
   Disable Screen Time's Content & Privacy restrictions and restart the Mac when Apple's
   web content filter conflicts with Gertrude's filtering.
-- [Connect Gertrude Blocker to a parent account](https://gertrude.app/help/iphone-ipad/get-connection-code):
+- [Connect Gertrude Blocker to a Gertrude account](https://gertrude.app/help/iphone-ipad/get-connection-code):
   Use the six-digit code and connection link shown in Gertrude Blocker to connect an
-  iPhone or iPad, choose its child, and manage blocking from the parent website.
+  iPhone or iPad, choose who uses it, and manage blocking from the Gertrude account site.
 - [Run Gertrude's Mac health check](https://gertrude.app/help/mac/run-health-check): Find
   and fix common problems with the Mac filter, monitoring permissions, account, and
   settings.
@@ -225,16 +225,17 @@ everything below it. Every paid plan covers the whole family, with no ads.
 - [Download the Mac app](https://gertrude.app/download-mac-app): Direct DMG
   download for the current Gertrude for Mac release.
 
-## Parent dashboard
+## Gertrude account site
 
-The parent dashboard is the web app at parents.gertrude.app where parents
-manage children, connect Macs and iOS devices, review screenshots and typed
-activity, approve unlock requests, and adjust monitoring settings. It is
-auth-gated and not useful to crawl directly.
+The Gertrude account site is the web app at account.gertrude.app where parents
+manage the people they protect, connect Macs and iOS devices, review screenshots
+and typed activity, approve unlock requests, and adjust monitoring settings. It
+replaced the older parent dashboard at parents.gertrude.app. It is auth-gated
+and not useful to crawl directly.
 
-- [Sign up for a Gertrude account](https://parents.gertrude.app/signup): Create
-  a parent account to start a 21-day Mac app trial or connect an iOS device.
-- [Parent dashboard login](https://parents.gertrude.app/login): Sign in to an
+- [Sign up for a Gertrude account](https://account.gertrude.app/signup): Create
+  a Gertrude account to start a 21-day Mac app trial or connect an iOS device.
+- [Gertrude account login](https://account.gertrude.app/login): Sign in to an
   existing Gertrude account.
 
 ## About

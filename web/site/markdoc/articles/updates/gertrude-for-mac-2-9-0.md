@@ -27,7 +27,7 @@ Before this version, this setup was technically possible to achieve, but really 
 Now it's a first-class option you can enable if this makes sense for the loved-one you're
 protecting.
 
-{% image src="unfiltered-mode.png" caption="Turning off internet filtering still leaves screenshots and keylogging in place" alt="Filtering card in the dashboard with the 'Filter internet access' toggle switched off, showing a warning that Harriet has unrestricted internet access and is only protected by screenshots and keylogging" /%}
+{% image src="unfiltered-mode.png" caption="Turning off internet filtering still leaves screenshots and keylogging in place" alt="The Filter Internet Access setting in the Gertrude account site switched off, with a warning that internet access is unrestricted and the person is only protected by screenshots and keylogging" /%}
 
 If you have internet filtering disabled, you still get tons of really great safety
 guarantees from Gertrude, like:
@@ -60,7 +60,7 @@ feature** here: there are some things that we want **always to be blocked** even
 filter is suspended. Gertrude `v2.9.0` adds this option. You can now choose some things
 that will **always be blocked,** even during filter suspensions.
 
-{% image src="always-blocked-groups.png" caption="Opt into curated always-blocked groups from the parent dashboard" alt="Always-Blocked groups dashboard panel with four toggle cards: Adult content (blocked), Messages GIF Search (blocked), Social media (not blocked), and Spotlight search (blocked), each with a short description and a help icon" /%}
+{% image src="always-blocked-groups.png" caption="Opt into curated always-blocked groups from the Gertrude account site" alt="The Always Blocked Groups section of the Gertrude account site with four groups: Adult Content (blocked), Messages GIF Search (blocked), Social Media (not blocked), and Spotlight Search (blocked)" /%}
 
 We start by giving you 4 basic groups of blocks, that you can opt into:
 
@@ -80,10 +80,11 @@ access to new websites and platforms, it's not unusual to receive **many unlock 
 at once. Until recently, responding to multiple unlock requests was... ehm... a little
 painful to say the least. Lots and lots of clicks.
 
-We recently overhauled this part of the [parent's website](https://parents.gertrude.app)
-to make it much easier to respond to groups of unlock requests.
+We recently overhauled this part of the
+[Gertrude account site](https://account.gertrude.app) to make it much easier to respond to
+groups of unlock requests.
 
-{% image src="batch-unlock-requests.png" caption="Respond to a batch of unlock requests all at once" alt="Pending unlock requests list with keychain pickers and accept/deny toggles for each row, plus a Submit button that summarizes the batch decision" /%}
+{% image src="batch-unlock-requests.png" caption="Respond to a batch of unlock requests all at once" alt="Reviewing a batch of pending unlock requests in the Gertrude account site, with allow and deny buttons for each request and a Submit decided button" /%}
 
 ## Major improvements for Chrome and Firefox
 

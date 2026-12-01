@@ -17,51 +17,60 @@ getting started with Gertrude, [click here](https://www.youtube.com/watch?v=JbLj
 
 ---
 
-## Step 1: Set up your parent account
+## Step 1: Set up your Gertrude account
 
 To start out, if you haven't already created a **Gertrude account** you'll need to do that
-first. To create an account [click this link](https://parents.gertrude.app/signup) and
+first. To create an account [click this link](https://account.gertrude.app/signup) and
 follow the sign-up instructions. No credit card is required, the first 21 days are
 _totally free, and you can cancel at any time._
 
-### Adding your first child
+### Adding your first person
 
 Once you have your Gertrude account created you'll need to start by adding at least one
-child. A **"child"** in Gertrude represents _someone that you want to protect._ This is
-very often one of your own children if you are a parent using Gertrude to protect your
-kids&mdash;but it could also be a peer whom you are protecting in a relationship of
-accountability. You'll need to add _at least one child_ to do anything useful with
+person. A **person** in Gertrude is _someone that you want to protect._ This is very often
+one of your own children if you are a parent using Gertrude to protect your kids&mdash;but
+it could also be a peer whom you are protecting in a relationship of accountability, or
+even yourself. You'll need to add _at least one person_ to do anything useful with
 Gertrude.
 
 {% callout title="Regarding terminology..." %}
 
 The most common scenario is for Gertrude to be used by _parents_ protecting their _kids_.
 But that's definitely not the only way to use Gertrude. Peers, friends, relatives, etc.,
-can all be protected, but for the sake of simplicity, we use the language of
-**parent/child** throughout the Gertrude app and websites.
+can all be protected, which is why the Gertrude account site calls everyone you protect a
+**person**. In this guide we'll often say _your child_, since that's who most people are
+setting Gertrude up for.
 
 {% /callout %}
 
-To _add a child,_ click the link in the [dashboard](https://parents.gertrude.app) of the
-Gertrude parents website, or select "Children" from the side bar on the left hand and
-click the button to add a new child.
+The first time you sign in to the [Gertrude account site](https://account.gertrude.app),
+you'll see a short checklist to get you set up. Click **Add a person** to get started.
 
-{% image src="create-first-user.png" caption="Go to the 'Children' screen to add your first child" /%}
+{% image src="add-first-person.png" caption="Click <b>Add a person</b>" alt="The Gertrude account site's getting started checklist, with an arrow pointing to the Add a person button" /%}
 
-Enter the child's _name_, and click to save the new child.
+Choose how this person is related to you, click **Next**, then enter their _name_ and
+click **Add Person**.
 
-{% image src="add-child.png" caption="Enter your child's name, and click 'save'" /%}
+{% image src="add-person.png" caption="Enter your child's name, and click <b>Add Person</b>" alt="The Gertrude account site asking for a child's name, with an arrow pointing to the Add Person button" /%}
 
 ### Mac App Connection Code
 
-To finish setting up your first child, we'll need to install the Gertrude Mac app on their
-computer. But before we do that, you'll grab a one-time connection code to connect the app
-to the child you just added. To do so, click the **Get connection code** button on the
-next screen. You'll see a pop-up giving you a special one-time connection code. Write this
-code down somewhere; you'll be using it shortly.
+To finish setting up your first person, we'll need to install the Gertrude Mac app on
+their computer. But before we do that, you'll grab a one-time connection code to connect
+the app to the person you just added. On their page, click **Add a device** and choose
+**Gertrude for Mac**:
 
-{% image src="get-connection-code.png" caption="Click <b>Get connection code</b>" /%}
-{% image src="got-connection-code.png" caption="Then copy down the code" /%}
+{% image src="add-device-mac.png" caption="Click <b>Add a device</b>, then choose <b>Gertrude for Mac</b>" alt="The Add a device menu open on a person's page in the Gertrude account site, with an arrow pointing to Gertrude for Mac" /%}
+
+Then click the **Get connection code** button. If you haven't started your free trial yet,
+you'll be asked to start it first&mdash;just click **Start 21-day free trial**.
+
+{% image src="get-connection-code.png" caption="Click <b>Get connection code</b>" alt="The Connect a Mac window in the Gertrude account site, with an arrow pointing to the Get connection code button" /%}
+
+You'll see a special one-time connection code. Write this code down somewhere; you'll be
+using it shortly. It works once, and expires after two days.
+
+{% image src="got-connection-code.png" caption="Then copy down the code" alt="A six-digit connection code shown in the Gertrude account site" /%}
 
 ## Step 2: Connect a Computer
 
@@ -74,7 +83,7 @@ steps of initial setup.
 {% callout title="About shared computers" %}
 
 If you and your child **share the same computer** you might already be using that computer
-right now. If that's the case, you can either log into the parents site **on your phone**
+right now. If that's the case, you can either log into the account site **on your phone**
 and finish this tutorial logged into this computer as your child; _or_ finish the setup by
 switching back and forth between the Mac users on the shared computer. For safety, you
 will need to make sure you have _separate macOS **users**_&mdash;one for you, and one for
@@ -152,22 +161,23 @@ Specifically, we want you to get a notification when:
 1. your child requests to have the **filter suspended**
 2. or, your child requests to have a **site unblocked**
 
-Head over to the [Settings](https://parents.gertrude.app/settings) screen of the parents
-website:
+Head over to the [Settings](https://account.gertrude.app/settings/notifications) screen of
+the Gertrude account site, at the bottom of the sidebar:
 
-{% image src="parent-settings.png" caption="In the parents website, go to 'Settings' to create notifications" /%}
+{% image src="account-settings.png" caption="In the account site, go to <b>Settings</b> to create notifications" alt="The Gertrude account site sidebar, with an arrow pointing to Settings" /%}
 
 You've already verified your email during the account creation process, so we can notify
 you by email if you'd like. But most parents prefer to get a text message, so **we
 recommend you take a moment to verify your phone number as a notification method.** Click
-**Add a method** to start the process.
+**Add Method** to start the process.
 
-{% image src="add-notification-method.png" caption="We recommend you add your phone number to receive text message notifications" /%}
+{% image src="add-notification-method.png" caption="We recommend you add your phone number to receive text message notifications" alt="The notification Methods section of the Gertrude account site, with an arrow pointing to the Add Method button" /%}
 
-Once you have verified the method/s you'd like to use to be notified, **set up a
-notification for BOTH unlock requests and filter suspensions:**
+Once you have verified the method/s you'd like to use to be notified, click **Add
+Notification** and **set up a notification for BOTH unlock requests and filter suspension
+requests:**
 
-{% image src="create-two-notifications.png" caption="We recommend you create notifications for unlock requests AND filter suspensions" /%}
+{% image src="create-two-notifications.png" caption="We recommend you create notifications for unlock requests AND filter suspensions" alt="Two text message notifications in the Gertrude account site, with arrows pointing to for unlock requests and for filter suspension requests" /%}
 
 ## Step 4: Practice Suspending the Filter
 
@@ -193,9 +203,11 @@ Try entering a comment, and then click **Request suspension**.
 
 At this point you should receive a notification (if you completed step 3). When you get a
 text, email or Slack, you should see that your child has requested the filter be
-suspended, and their comment. Try **granting the request**.
+suspended, and their comment. Follow the link in the notification (or go to **Requests**
+in the account site's sidebar, open **Suspension Requests**, and click **Respond**), then
+try **granting the request**.
 
-{% image src="grant-filter-suspension.png" caption="Grant the request" /%}
+{% image src="grant-filter-suspension.png" caption="Grant the request" alt="A filter suspension request in the Gertrude account site, with an arrow pointing to the Grant button" /%}
 
 Your child will receive a notification on their Mac that the suspension was granted, and
 clicking the Gertrude menu bar icon will show that the filter is temporarily suspended.
@@ -212,7 +224,7 @@ Speaking of which, Gertrude by default also **indicates when screenshots are tak
 a suspension** which helps you hone in on particularly important stretches of activity to
 review.
 
-{% image src="during-filter-suspension-activity.png" caption="Gertrude will show you which screenshots were taken DURING a suspension" /%}
+{% image src="during-filter-suspension-activity.png" caption="Gertrude will show you which screenshots were taken DURING a suspension" alt="Activity in the Gertrude account site marked During suspension" /%}
 
 {% callout title="Grant a suspension from the computer" %}
 
@@ -244,18 +256,19 @@ make blocking categories actually safe in practice.
 When you first install Gertrude, your child has **zero keys** by default, which means they
 can't access any of the internet. Super safe, but not terribly useful. Let's fix that.
 
-Go to the [Children](https://parents.gertrude.app/children) tab of the parent's website,
-and click the **Settings** link for your child:
+Go to the [People](https://account.gertrude.app/people) screen of the account site, and
+click the **Settings** button for your child:
 
-{% image src="child-settings.png" caption="Go to Children > Settings" /%}
+{% image src="person-settings.png" caption="Go to People, then click <b>Settings</b>" alt="A person's card on the People screen of the Gertrude account site, with an arrow pointing to the Settings button" /%}
 
-Near the _bottom of the screen_ you should see a single keychain with zero keys. This
-keychain is created automatically for you when you create the child, as a default spot to
-hold keys for your child. Many parents use just one keychain to hold all of the keys their
-kids need, but others like to organize keys by topic (games, school, church), class, or
-anything else. Using more than one keychain allows you to share them between kids, and
-also take advantage of more advanced controls, like setting schedules for certain
-keychains. But for now, having one keychain we can add keys to is all we need.
+Choose the **Mac** tab, then open the **Internet Filtering** section. You should see a
+single keychain with zero keys. This keychain was created automatically for you when you
+connected your child's Mac, as a default spot to hold keys for your child. Many parents
+use just one keychain to hold all of the keys their kids need, but others like to organize
+keys by topic (games, school, church), class, or anything else. Using more than one
+keychain allows you to share them between kids, and also take advantage of more advanced
+controls, like setting schedules for certain keychains. But for now, having one keychain
+we can add keys to is all we need.
 
 ### Public Keychains
 
@@ -266,18 +279,17 @@ easier to quickly unlock common websites, apps, and online programs. Adding a fe
 keychains is a great way to get started unlocking some safe portions of the internet for
 your child. Let's add one to your child.
 
-Scroll to the bottom of the screen and click **Add keychain.**
+Below your child's keychains, click **Add Keychain.**
 
-{% image src="add-keychain.png" caption="Click 'Add keychain' near the bottom of the screen" /%}
+{% image src="add-keychain.png" width=802 caption="Click <b>Add Keychain</b> in the Internet Filtering section" alt="The Internet Filtering section of a person's Mac settings, with an arrow pointing to the Add Keychain button" /%}
 
-Click to view **Public keychains**, then try searching for `Khan`. Select the keychain,
-and click **Add keychain**.
+Click to view **Public Keychains**, then try searching for `Khan`. Select the keychain,
+and click **Add 1 Keychain**.
 
-{% image src="khan-public-keychain.png" caption="Search for a public keychain and add it" /%}
+{% image src="khan-public-keychain.png" width=790 caption="Search for a public keychain and add it" alt="The Add keychains panel with Khan searched for and the Khan Academy public keychain selected, with arrows pointing to the search box and to the Add 1 Keychain button" /%}
 
-Once you've added the keychain, be sure to click **Save child.**
-
-{% image src="save-child.png" caption="Then click 'Save child' to add the keychain" /%}
+Once you've added the keychain, be sure to click **Save Changes** at the bottom of the
+Internet Filtering section.
 
 Once you've saved, test it out on your child's computer by going to
 [https://khanacademy.org](https://khanacademy.org).
@@ -300,21 +312,22 @@ There's two basic ways to create keys, we'll cover both, starting with **manuall
 a key**.
 
 To create your own key, start by going to the
-[Keychains](https://parents.gertrude.app/keychains) screen, and click to edit the default
-keychain that was created for you.
+[Keychains](https://account.gertrude.app/keychains) screen, and click the default keychain
+that was created for you.
 
-{% image src="edit-keychain.png" caption="Go to 'Keychains', then click 'Edit'..." /%}
+{% image src="keychains-list.png" caption="Go to <b>Keychains</b>, then click your keychain..." alt="The Keychains screen of the Gertrude account site, with arrows pointing to Keychains in the sidebar and to the keychain's name" /%}
 
-{% image src="create-first-key.png" caption="Then click 'Create key'" /%}
+{% image src="add-first-key.png" caption="Then click <b>Add key</b>" alt="An empty keychain in the Gertrude account site, with an arrow pointing to the Add key button" /%}
 
 ### Creating and attaching your first key
 
 For the sake of this tutorial, start by creating a single _website_ key. Enter the address
 of a website that you want your child to have access to, and leave the rest of the options
 unchanged. If you can't think of a website to unlock, enter `nationalgeographic.com`, as
-we'll use that example later in the tutorial. Click **Create key** to finish the process.
+we'll use that example later in the tutorial. Click **Continue**, then **Review key**, and
+finally **Add key** to finish the process.
 
-{% image src="create-key.png" caption="Create your first key" /%}
+{% image src="create-key.png" width=790 caption="Create your first key" alt="The Add a key panel with nationalgeographic.com entered as the website address" /%}
 
 Next, back on your child's computer, try to visit
 [kids.nationalgeographic.com](https://kids.nationalgeographic.com). You may notice that it
@@ -363,30 +376,26 @@ Now we can select the blocked requests and **send an unlock request.**
 
 Now that the unlock request is submitted, put back on your parent hat (you've been
 impersonating your _child_ for the last few minutes), and visit the
-[dashboard](https://parents.gertrude.app) of the parents website. You'll notice that there
-is a new unlock request visible:
+[Requests](https://account.gertrude.app/requests/unlock) screen of the account site.
+You'll notice that there is a new unlock request from your child:
 
 {% callout %}
 
 If you've setup notifications as recommended, you won't need to locate the unlock request
-in the dashboard. Instead you'll get a text, email or Slack with a link to immediately
+in the account site. Instead you'll get a text, email or Slack with a link to immediately
 decide.
 
 {% /callout %}
 
-{% image src="dashboard-unlock-request.png" caption="The recently submitted unlock request in your parents website" /%}
+{% image src="unlock-requests.png" caption="The recently submitted unlock request in the Gertrude account site" alt="The Unlock Requests screen of the Gertrude account site, with an arrow pointing to a child's pending requests" /%}
 
-Click to **accept** the request, and you'll be taken to a screen where you get to choose
-which **keychain** to add it to. You likely only have one, so go aheand select it and then
-click **Review key**.
+Click your child's requests to review them. For each address, click the **checkmark** to
+allow it, or the **block** icon to deny it. Gertrude creates a key for each address you
+allow and adds it to your child's keychain&mdash;you can open **Key settings** on any
+request if you'd like to adjust the key or save it to a different keychain. When you're
+done deciding, click **Submit decided**.
 
-{% image src="select-keychain.png" caption="Select a keychain, then click 'Review key'" /%}
-
-Next you'll be taken to a screen where Gertrude recommends a key that will unlock the
-blocked request. You're free to stop and edit the key if you want, but for now, just click
-to **"Submit"**:
-
-{% image src="unlock-key.png" caption="You can review and modify the key that will unlock the request" /%}
+{% image src="review-unlock-requests.png" caption="Allow or deny each request, then click <b>Submit decided</b>" alt="Reviewing a child's unlock requests in the Gertrude account site, with arrows pointing to an allow button and the Submit decided button" /%}
 
 Back on the computer running the Gertrude macOS app, your child should see a _notification
 that the unlock request was accepted._ And if you refresh the web page, you should see
@@ -407,26 +416,25 @@ or reject from your own computer or phone, no matter where you are.
 ## Step 8: Practice Reviewing Child Activity
 
 If you haven't disabled monitoring of your child, you will be able to **review your
-child's activity** right from within the Gertrude parents website. In fact, if you've been
+child's activity** right from within the Gertrude account site. In fact, if you've been
 following along with this tutorial you should already have a few items that you can
-review. To see how this works, login to the Gertrude parents website and go to the
-_children_ screen and select the **activity** link from the child you added.
+review. To see how this works, log in to the Gertrude account site, go to the **People**
+screen, and click the **Monitor** button for the person you added.
 
-{% image src="child-activity.png" caption="Go to 'Children' and click 'Activity'" /%}
+{% image src="person-monitor.png" caption="Go to People and click <b>Monitor</b>" alt="A person's card on the People screen of the Gertrude account site, with an arrow pointing to the Monitor button" /%}
 
-You should see on the next screen that there are some _unreviewed activity items._ Click
-to view these and you will see a mixture of screenshots and text that was typed by the
+You'll see each recent day of activity, and how many of its items you've reviewed. Click a
+day to view it and you will see a mixture of screenshots and text that was typed by your
 child.
 
-{% image src="unreviewed-activity.png" caption="Click to review activity" /%}
+{% image src="unreviewed-activity.png" caption="Click to review activity" alt="A child's activity days in the Gertrude account site, with an arrow pointing to a day that still has items to review" /%}
 
-{% image src="activity-items.png" caption="Activity items are a mix of screenshots and keystrokes (if both enabled)" /%}
+{% image src="activity-items.png" caption="Activity items are a mix of screenshots and keystrokes (if both enabled)" alt="A day of activity in the Gertrude account site showing a screenshot and typed text" /%}
 
-_Approving_ an item is essentially the same thing as _deleting_ it. The idea is that an
-"approved" item does not need to be seen again. It's rare that you'll actually approve
-items individually&mdash;you'll notice when you have large amounts of items to review,
-that Gertrude gives you the option to approve them _in chunks of one hundred at a time_,
-and also you can _approve an entire day at once_ at the bottom of the screen.
+Once you've looked at an item, you can **Delete** it, or **Flag** it if it's something you
+want to keep and come back to. Either way it counts as reviewed. It's rare that you'll
+delete items individually&mdash;at the bottom of each day you can _delete all of the
+unflagged activity at once_. Activity is also deleted automatically after 14 days.
 
 {% callout type="note" title="Discussing screenshots with children" %}
 
@@ -446,8 +454,8 @@ including:
 - Creating a **Downtime** schedule for your child when they get zero internet access
   (usually at night)
 - Assigning keychains to be active for certain **times of day** or **days of the week**
-- A feed of [Security events](https://parents.gertrude.app/security-events) that you can
-  review to get a birds-eye view of your events to keep an eye on for you children's
+- A feed of [Security events](https://account.gertrude.app/security-events) that you can
+  review to get a birds-eye view of your events to keep an eye on for your children's
   safety
 - Our companion [iOS app](/help/iphone-ipad/block-gif-search-in-messages) which plugs
   holes in Apple's Screen Time

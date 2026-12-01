@@ -6,13 +6,13 @@ products: [blocker]
 platforms: [ios, ipados]
 image: /og-images/ios-account-connection.png
 description:
-  You can now connect your child's iPhone or iPad to a free Gertrude parent account for
-  remote control of blocking rules and access to new features as they're released.
+  You can now connect your child's iPhone or iPad to a free Gertrude account for remote
+  control of blocking rules and access to new features as they're released.
 ---
 
 {% .lead %} **TL;DR**&mdash;Today we're rolling out **account connection** — a way to link
-your child's iPhone or iPad to a free Gertrude parent account. You get all the same
-blocking, but now you can control it remotely from the Gertrude parent website.
+your child's iPhone or iPad to a free Gertrude account. You get all the same blocking, but
+now you can control it remotely from the Gertrude account site.
 
 ## How it works
 
@@ -23,19 +23,20 @@ and that was by design, because it was the only moment we knew for sure the pare
 one holding the device.
 
 Starting now, you can choose to connect the iPhone or iPad to a free Gertrude account
-during the setup process by entering a 6-digit code from the parent website. Once
-connected, the device will show up associated with your child.
+during the setup process. The app shows you a link to open on your own phone or computer,
+where you sign in and choose who uses the device. Once connected, the device will show up
+associated with your child.
 
-{% image src="ios-account-connection/connected-ios-device.png" alt="Gertrude parent dashboard showing a child's connected iPhone alongside a Mac" caption="A connected iPhone shows up right in your parent dashboard" /%}
+{% image src="ios-account-connection/connected-ios-device.png" alt="A child's connected iPhone listed alongside their Mac on the People screen of the Gertrude account site, with an arrow pointing to the iPhone" caption="A connected iPhone shows up right in the Gertrude account site" /%}
 
 ## What does it give you?
 
 The main thing is the ability to **change blocking rules at any time** — from any computer
 or phone — without having to pick up your kid's device. Also, when we release new block
-groups, you'll be able to opt into them from your dashboard too. Without a connection, the
-device is locked to whatever rules you chose when it was installed.
+groups, you'll be able to opt into them from the account site too. Without a connection,
+the device is locked to whatever rules you chose when it was installed.
 
-{% image src="ios-account-connection/connected-ios-device-controls.png" alt="Block group controls for a connected iPhone showing toggles for ads, AI features, GIFs, Spotify, and more" caption="Toggle block groups on or off remotely from your dashboard" /%}
+{% image src="ios-account-connection/connected-ios-device-controls.png" alt="Blocked Groups for a connected iPhone in the Gertrude account site, with toggles for ads, AI features, Apple Music, GIFs, Spotlight, and more" caption="Toggle block groups on or off remotely from the account site" /%}
 
 This is also the foundation for new controls and features as we build them out. The core
 blocking works great on its own, but connecting to an account is how you'll get access to
@@ -60,9 +61,11 @@ decision.
 
 It only takes a minute:
 
-1. Go to [https://parents.gertrude.app](https://parents.gertrude.app) and create a free
-   account (or log in if you already have one)
-2. Add a child and choose to connect an iPhone or iPad
-3. You'll get a 6-digit code — type it into the Gertrude app on the phone
+1. In the Gertrude Blocker app on the iPhone or iPad, choose to connect a Gertrude
+   account. The app will show a six-digit code and a link.
+2. Open that link on your own phone or computer, and create a free Gertrude account (or
+   sign in if you already have one).
+3. Choose who uses the iPhone or iPad, or add them, and confirm the connection.
 
-That's it. The device is now linked to your account.
+That's it. The device is now linked to your account. For more detail, see
+[how to connect Gertrude Blocker to your Gertrude account](/help/iphone-ipad/get-connection-code).

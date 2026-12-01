@@ -17,7 +17,7 @@ holes in Apple's Screen Time features.
 
 ## Scheduled Keychains
 
-{% image src="minecraft-scheduled.png" /%}
+{% image src="scheduled-keychain.png" alt="A keychain in the Gertrude account site that's only active on weekdays from 8:00 AM to 4:00 PM" /%}
 
 {% .mt-8 %} If you've ever wanted to allow your kids access to a site or app, but only at
 certain times, you can now do that with a new feature landing in Gertrude
@@ -26,12 +26,13 @@ or entertainment-focused apps and sites that you're OK with your child using, bu
 the time._ For instance, if you have a keychain for Minecraft, you can assign it to only
 be active after 3pm, or on weekends.
 
-To add a schedule to a keychain, go to the "Settings" screen for your child, scroll down
-to the assigned keychains area, and click "Add Schedule".
+To add a schedule to a keychain, go to the **Settings** screen for your child on the
+Gertrude account site, choose the **Mac** tab, open **Internet Filtering**, and click the
+keychain's **No Schedule** button.
 
 ## Downtime
 
-{% image src="enable-downtime.png" /%}
+{% image src="enable-downtime.png" alt="The Enable Downtime setting in the Gertrude account site, with a start time of 9:00 PM and an end time of 5:00 AM" /%}
 
 {% .mt-8 %} Gertrude 2.5.0 brings another time-based feature for extra safety and peace of
 mind: **Downtime**. Downtime allows you to pick a daily time window during which your
@@ -47,10 +48,10 @@ their admin password.
 ## Security Events
 
 Another new feature that landed recently is something we call “Security Events.” The
-Gertrude macOS app and the parents website now record noteworthy events like logins,
+Gertrude macOS app and the Gertrude account site now record noteworthy events like logins,
 filter suspensions, changes in protection settings, and more. You can view a feed of
-recent security events from the parents website in the new
-[Security](https://parents.gertrude.app/security-events) tab. This area is especially
+recent security events from the Gertrude account site in the
+[Security](https://account.gertrude.app/security-events) tab. This area is especially
 useful if you have a highly tech-savvy child that you're worried might try to circumvent
 Gertrude in any way, or if you have a loved one you're protecting who is an adult with
 admin privileges on their computer.
@@ -81,7 +82,7 @@ works for devices owned by children under 18 with Apple Family Sharing turned on
 
 Right now the Gertrude iOS app doesn't have any direct integration with your Gertrude
 account, but we're exploring making the app more configurable and allowing it to be
-connected to and controlled by a parent from the Gertrude parents site. For more details,
+connected to and controlled by a parent from the Gertrude account site. For more details,
 [see our full writeup here](/help/iphone-ipad/block-gif-search-in-messages) or
 [view it in the app store here](https://apps.apple.com/us/app/gertrude-blocker/id6736368820).
 We'd love to hear what you think if you try the app out!

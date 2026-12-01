@@ -41,20 +41,21 @@ privacy, and also because it promotes healthy self-regulation.
 ## Enabling Keylogging in Gertrude
 
 To enable keylogging, log in to the
-[parent's dashboard](https://parents.gertrude.app/children) and go to the **Children**
-screen. Click the **Edit** button for the child you would like to betin monitoring. Click
-to enable and save the child.
+[Gertrude account site](https://account.gertrude.app/people) and go to the **People**
+screen. Click the **Settings** button for the person you would like to begin monitoring,
+and choose the **Mac** tab. Open the **Monitoring** section, turn on **Enable
+Keylogging**, and click **Save Changes**.
 
-{% image src="enable-keylogging.png" caption="Gertrude's controls for enabling keylogging" alt="Enable keylogging with a single click" /%}
+{% image src="enable-keylogging.png" caption="Gertrude's controls for enabling keylogging" alt="The Monitoring section of a person's Mac settings in the Gertrude account site, with an arrow pointing to the Enable Keylogging switch" /%}
 
 ## Reviewing Keylogging in Gertrude
 
 Once configured, the Gertrude Mac app will constantly record your child's typing, and
 every few minutes upload the data to our servers where only you the parent can have access
-to it. Then, whenever you want, you can log into the parental dashboard, go to the
-**Children** screen and click to view the **Activity** of your child.
+to it. Then, whenever you want, you can log into the Gertrude account site, go to the
+**People** screen and click **Monitor** to view the activity of your child.
 
-{% image src="users-activity.png" caption="Click the <b>Activity</b> button to review keylogging" alt="Review mac keylogging" /%}
+{% image src="person-monitor.png" caption="Click the <b>Monitor</b> button to review keylogging" alt="A person's card in the Gertrude account site, with an arrow pointing to the Monitor button" /%}
 
 The activity screen will show a continual stream of uploaded keystrokes, mixed with
 screenshots (if you also have that feature enabled).
