@@ -5,12 +5,12 @@ description:
   subscriptions.
 ---
 
-Last updated: _8/7/2026_
+Last updated: _12/1/2026_
 
 These terms are an agreement between you and NetRivet Inc. (“Gertrude,” “we,” “our,” or
-“us”) covering your use of the Gertrude apps, the parent dashboard, the supervision tool,
-and everything else we make. By creating an account or using any Gertrude software, you
-agree to them.
+“us”) covering your use of the Gertrude apps, the Gertrude account site, the supervision
+tool, and everything else we make. By creating an account or using any Gertrude software,
+you agree to them.
 
 We've tried to write this in plain English. If something here is unclear, or if you're not
 sure whether what you want to do is allowed, [contact us](/contact) and ask. We'd much
@@ -107,8 +107,8 @@ includes are on our [pricing page](/pricing).
 
 - Paid plans renew automatically — yearly or monthly, depending on the plan — until you
   cancel.
-- You can cancel anytime from the parent dashboard. Cancellation takes effect at the end
-  of the period you've already paid for.
+- You can cancel anytime from the Gertrude account site. Cancellation takes effect at the
+  end of the period you've already paid for.
 - Free trials don't require a card and don't turn into a paid subscription on their own.
   When a trial ends, your account simply drops back to what you were on before, and stays
   there until you decide to subscribe.

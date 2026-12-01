@@ -45,7 +45,7 @@ a platform that gives parents complete control over what music is available in t
 and then let parents decide what music is safe for their children rather than trying to
 decide that ourselves like other apps do.
 
-From the Gertrude parents website, you search for music and choose what to make available.
+From the Gertrude account site, you search for music and choose what to make available.
 Those choices become the listener's entire music library. They can browse and search
 inside it, but there is no way to search an open music catalog, wander through a discovery
 feed, or follow recommendations into music you didn't select. You can also remove
@@ -77,8 +77,8 @@ still come from the approved library.
 Gertrude Music is available now in the
 [App Store](https://apps.apple.com/us/app/gertrude-music/id6782194077). Download it on the
 listener's iPhone or iPad, then follow the setup steps to connect the device to your
-Gertrude account. Once it's connected, use the parents website to choose the artists or
-albums you want to make available.
+Gertrude account. Once it's connected, use the Gertrude account site to choose the artists
+or albums you want to make available.
 
 To use Gertrude Music, you need:
 

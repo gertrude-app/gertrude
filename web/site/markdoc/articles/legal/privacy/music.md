@@ -3,7 +3,7 @@ title: Gertrude Music Privacy Policy
 description: Privacy policy for the Gertrude Music app.
 ---
 
-Last updated: _7/18/2026_
+Last updated: _12/1/2026_
 
 Gertrude Music is a music app managed by parents or guardians, who curate the set of songs
 and albums a child is allowed to play. We collect as little information as possible, and
@@ -13,11 +13,11 @@ identifiers.
 ### Connecting to a Gertrude Account
 
 To use Gertrude Music, a parent or guardian links the device to their Gertrude account.
-The app shows a one-time code that the parent enters from the Gertrude dashboard to claim
-the device. Once linked, the app stores a connection token and the child profile details
-the parent created (such as the child's display name) so it can load the approved music
-and personalize the app. This information is kept locally on the device in the system
-keychain.
+The app shows a one-time code that the parent enters from the Gertrude account site to
+claim the device. Once linked, the app stores a connection token and the child profile
+details the parent created (such as the child's display name) so it can load the approved
+music and personalize the app. This information is kept locally on the device in the
+system keychain.
 
 ### Information the App Sends to Gertrude
 

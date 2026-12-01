@@ -64,7 +64,7 @@ const FAQS: Array<{ question: string; answer: string }> = [
   },
   {
     question: `Can my child search the whole Apple Music catalog?`,
-    answer: `No. Catalog search stays in the parent dashboard. The listener sees approved artists and albums, plus playlists they create from that music. You as the parent have the ability to choose whatever you want from the entire Apple Music catalog for your child to be able to listen to.`,
+    answer: `No. Catalog search stays in the Gertrude account site. The listener sees approved artists and albums, plus playlists they create from that music. You as the parent have the ability to choose whatever you want from the entire Apple Music catalog for your child to be able to listen to.`,
   },
   {
     question: `How much does it cost?`,

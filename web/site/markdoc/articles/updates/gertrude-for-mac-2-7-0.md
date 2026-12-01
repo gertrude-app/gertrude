@@ -22,11 +22,11 @@ to block any macOS app&mdash;either on a schedule, or all the time.
 {% image src="application-blocked.png" caption="You can now prevent your child from launching certain apps" alt="New in Gertrude 2.7.0 - block any Mac app, all the time or on a schedule" /%}
 
 To access this new feature, make sure your child's Mac has the latest version of Gertrude,
-then navigate to their **Settings** screen, and scroll down to the area labeled **Blocked
-apps**. From there, you can type the name of an app you want to block, and optionally
-configure it to only block on a schedule.
+then go to their settings on the Gertrude account site, choose the **Mac** tab, and open
+the **Apps** section. From there, click **Add Blocked App** to choose an app to block, and
+optionally give it a schedule so it's only blocked at certain times.
 
-{% image src="add-blocked-app.png" caption="Type the name of an app you want to block" alt="Choose any macOS to block, preventing your child from launching it" /%}
+{% image src="add-blocked-app.png" caption="Click <b>Add Blocked App</b> to choose an app to block" alt="The Blocked Apps section of a person's Mac settings in the Gertrude account site, with an arrow pointing to the Add Blocked App button" /%}
 
 ## New Monitoring Safeguard
 
@@ -65,14 +65,14 @@ for a child to search for and insert images, some of which are moderately inappr
 To make sure that parents are aware of the risks, we've surfaced a new warning for any
 keychains that we believe are not appropriate for all children.
 
-{% image src="keychain-warning.png" caption="Risky keychains now have visible warnings" /%}
+{% image src="keychain-warning.png" width=790 caption="Risky keychains now have visible warnings" alt="A public keychain in the Gertrude account site with a warning that image search results may include inappropriate content" /%}
 
 ## Detailed Filter Status
 
 The new version of the Gertrude app sends back more detailed information about it's
 current filter status, including when it's suspended and when it will resume, downtime,
-and more. This information will be showing up soon in the parent's website, helping you
-see at a glance with even more clarity exactly what's going on with all your kids'
+and more. This information will be showing up soon in the Gertrude account site, helping
+you see at a glance with even more clarity exactly what's going on with all your kids'
 computers.
 
 ## iOS App Updates Coming Soon...
@@ -83,7 +83,7 @@ a built-in ability to clear the cache from previously viewed GIFs, and a much-im
 onboarding and installation flow.
 
 We think these changes will pave the way towards eventually making the iOS app
-configurable and controllable from your parents account, giving you the flexibility and
+configurable and controllable from your Gertrude account, giving you the flexibility and
 control you love about Gertrude for Mac, but on their iPhone or iPad. Stay tuned!
 
 ## What Next?

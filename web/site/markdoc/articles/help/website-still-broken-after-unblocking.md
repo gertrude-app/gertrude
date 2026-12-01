@@ -34,8 +34,8 @@ for the complete process.
 
 ## If no new requests appear
 
-Make sure the keychain is assigned to the correct child and click **Save settings** on the
-parent website. Also check whether the keychain has a schedule or whether an
+Make sure the keychain is assigned to the correct child and click **Save Changes** on the
+Gertrude account site. Also check whether the keychain has a schedule or whether an
 **Always-Blocked** rule applies. Always-Blocked rules take priority over keys.
 
 For a deeper explanation of domains, keys, and keychains, read the

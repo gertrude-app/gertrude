@@ -14,17 +14,18 @@ to block any macOS app&mdash;either on a schedule, or all the time.
 ## How does it work?
 
 If you don't already have a Gertrude account, start by signing up for a
-[21 day free trial here](https://parents.gertrude.app/signup). Once you've got a parent
-account, and at least one child with the Gertrude app installed on their Mac, navigate to
-the **Settings** screen for that child, and scroll down to the area labeled **Blocked
-apps**, then type the name of an app you want to block.
+[21 day free trial here](https://account.gertrude.app/signup). Once you've got a Gertrude
+account, and at least one person with the Gertrude app installed on their Mac, go to the
+**People** screen of the account site, click **Settings** for that person, and choose the
+**Mac** tab. Open the **Apps** section, click **Add Blocked App**, pick the app you want
+to block, and click **Add 1 App**. Then click **Save Changes**.
 
-{% image src="add-blocked-app.png" caption="Type the name of an app you want to block" alt="Choose any macOS to block, preventing your child from launching it" /%}
+{% image src="add-blocked-app.png" caption="Click <b>Add Blocked App</b> to choose an app to block" alt="The Blocked Apps section of a person's Mac settings in the Gertrude account site, with an arrow pointing to the Add Blocked App button" /%}
 
 You can also block an app **on a schedule,** if you'd prefer to block an app only at
-certain times:
+certain times. Click **No Schedule** next to a blocked app to choose when it's blocked:
 
-{% image src="schedule-blocked-app.png" caption="You can also block apps on a schedule" alt="Block specific Mac apps on a schedule" /%}
+{% image src="schedule-blocked-app.png" caption="You can also block apps on a schedule" alt="The schedule menu for a blocked Mac app in the Gertrude account site, set to blocked on weekdays from 8:00 AM to 4:00 PM" /%}
 
 When the child tries to launch a blocked app, they'll see a message like this:
 

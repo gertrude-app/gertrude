@@ -52,8 +52,7 @@ focused list of requests made at the moment the problem occurred.
 
 Select the requests that appear to be necessary, add an explanation, and click **Send
 unlock request**. A parent can review the request from the
-[Gertrude parent website](https://parents.gertrude.app) and decide which addresses to
-allow.
+[Gertrude account site](https://account.gertrude.app) and decide which addresses to allow.
 
 You may need to repeat the filter, clear, reproduce, and pause process more than once.
 Request only addresses you recognize as necessary for the website or app.

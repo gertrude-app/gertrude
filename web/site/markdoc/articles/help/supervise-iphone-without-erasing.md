@@ -116,15 +116,15 @@ can stay safely protected and not be able to change the settings on their own.
 {% /callout %}
 
 Using the link from the previous step, sign in to your Gertrude account, or create one for
-the first time. You'll be prompted to provide the name of the owner of the device. At this
-point, you'll need to also start a **Light** subscription, just $10 per **year** (83 cents
-per month).
+the first time. You'll be asked who uses the device&mdash;choose them, or pick **Add
+someone new** and enter their name. At this point, you'll need to also start a **Light**
+subscription, just $10 per **year** (83 cents per month).
 
-{% image src="supervise/dash-claim-device.png" caption="Sign in or create an account, then name the person whose device you're supervising" alt="the Gertrude parents website asking for the name of the device being claimed for supervision" /%}
+{% image src="supervise/dash-claim-device.png" width=647 caption="Sign in or create an account, then choose the person whose device you're supervising" alt="the Gertrude account site asking who uses the iPhone being supervised" /%}
 
 **Step 5.** Download and launch the supervision helper app
 
-Next, the Gertrude account website will prompt you to download our **Supervision helper
+Next, the Gertrude account site will prompt you to download our **Supervision helper
 app**. For this step you _need a computer_, but it can be a Mac or a Windows computer, and
 you only need it once, for a few minutes. It's perfectly fine to borrow a friend's
 computer! You'll also need a USB cable to connect the computer to the iPhone or iPad.
@@ -133,15 +133,15 @@ computer! You'll also need a USB cable to connect the computer to the iPhone or 
 
 **Step 6.** Enter your connection code and follow the steps
 
-The app will ask for the 6-digit code shown on the Gertrude website. Enter it, then follow
-the steps the app walks you through. It covers connecting the USB cable and turning off
-Find My. **Your phone will reboot partway through,** which is expected, so don't unplug
-it.
+The app will ask for the 6-digit code shown on the Gertrude account site. Enter it, then
+follow the steps the app walks you through. It covers connecting the USB cable and turning
+off Find My. **Your phone will reboot partway through,** which is expected, so don't
+unplug it.
 
 The Supervision helper app will walk you through about 10 individual steps, and the whole
 process takes only around 5 minutes.
 
-{% image src="supervise/tool-code-entry.png" caption="Enter the 6-digit code from the Gertrude website and follow the steps" alt="the Gertrude supervision tool asking for the 6-digit code" /%}
+{% image src="supervise/tool-code-entry.png" caption="Enter the 6-digit code from the Gertrude account site and follow the steps" alt="the Gertrude supervision tool asking for the 6-digit code" /%}
 
 **Step 7.** Relaunch Gertrude and download the profile
 

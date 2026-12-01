@@ -8,7 +8,7 @@ platforms: [macos]
 ---
 
 Children can use Gertrude’s **Blocked Requests** window to ask a parent to allow a website
-or app. The parent can review the requested addresses from the Gertrude parent website.
+or app. The parent can review the requested addresses from the Gertrude account site.
 
 ## Step 1: Open Blocked Requests
 
@@ -36,8 +36,8 @@ explanation telling your parent what you’re trying to use and why.
 
 ## Step 4: Send the request
 
-Click **Send unlock request**. Your parent can accept or deny the request from the
-[Gertrude parent website](https://parents.gertrude.app).
+Click **Send unlock request**. Your parent can allow or deny the request from the
+[Gertrude account site](https://account.gertrude.app).
 
 After the request is approved, try the website or app again. Some services need more than
 one group of addresses, so you may need to repeat these steps.
