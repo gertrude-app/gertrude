@@ -139,6 +139,12 @@ struct CleanupJob: AsyncScheduledJob {
 
     logs.append("Deleted \(deletedTelemetry) route telemetry rows")
 
+    let deletedPageVisits = try await AccountPageVisit.query()
+      .where(.createdAt < 30.daysAgo)
+      .delete(in: self.db, force: true)
+
+    logs.append("Deleted \(deletedPageVisits) account page visits")
+
     await self.db.notifyCompletedDeprecations(noRequestsWithinLast: .days(120))
 
     return logs

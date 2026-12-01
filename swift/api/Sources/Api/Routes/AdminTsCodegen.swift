@@ -61,6 +61,8 @@ enum AdminTsCodegenRoute: PairQLTsCodegenRoute {
       GetPairqlTelemetrySummary.self,
       GetRecentPairqlErrors.self,
       GetParentRecentTelemetry.self,
+      GetAccountSessions.self,
+      GetAccountSessionTimeline.self,
     ]
   }
 }

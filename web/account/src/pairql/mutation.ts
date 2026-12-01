@@ -2,7 +2,9 @@ import { toast } from '@gertrude/ui';
 import { useMutation as useReactMutation, useQueryClient } from '@tanstack/react-query';
 import type { QueryKey } from './keys';
 import type { PqlError, Result } from '@shared/pairql';
+import type AccountClient from '@shared/pairql/account';
 import type { UseMutationResult } from '@tanstack/react-query';
+import { runAccountMutation } from './client';
 
 type ToastMessage<Variables> = string | ((variables: Variables) => string);
 
@@ -20,13 +22,13 @@ type MutationOptions<T, Variables> = {
 };
 
 export function useMutation<T, V>(
-  fn: (arg: V) => Promise<Result<T, PqlError>>,
+  fn: (arg: V, client: AccountClient) => Promise<Result<T, PqlError>>,
   options: MutationOptions<T, V> = {},
 ): UseMutationResult<T, PqlError, V> {
   const queryClient = useQueryClient();
   return useReactMutation<T, PqlError, V>({
     mutationFn: (arg) => {
-      const promise = fn(arg).then((result) => result.valueOrThrow());
+      const promise = runAccountMutation(fn, arg).then((result) => result.valueOrThrow());
       const messages = options.toast;
       if (messages) {
         const message = (value: ToastMessage<V>): string =>

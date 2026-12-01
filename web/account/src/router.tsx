@@ -3,6 +3,10 @@ import React from 'react';
 import type { QueryClient } from '@tanstack/react-query';
 import type { Router } from '@tanstack/react-router';
 import ErrorPage from './components/pages/ErrorPage';
+import { getAccountId, getToken } from './pairql/auth';
+import { apiEndpoint } from './pairql/client';
+import { PageVisitQueue, pageVisitRoute } from './pairql/pageVisits';
+import { flowTelemetry } from './pairql/telemetry';
 import { routeTree } from './routeTree.gen';
 
 const DefaultErrorComponent: React.FC = () => (
@@ -14,7 +18,7 @@ export interface RouterContext {
 }
 
 export function createRouter(queryClient: QueryClient): Router<typeof routeTree> {
-  return createTanStackRouter({
+  const router = createTanStackRouter({
     routeTree,
     context: { queryClient },
     defaultPreload: `intent`,
@@ -23,6 +27,30 @@ export function createRouter(queryClient: QueryClient): Router<typeof routeTree>
     defaultErrorComponent: DefaultErrorComponent,
     scrollRestoration: true,
   });
+  const visits = new PageVisitQueue(
+    `${apiEndpoint.replace(/\/$/, ``)}/account-page-visits`,
+    () => {
+      const accountId = getAccountId();
+      const token = getToken();
+      return accountId && token ? { accountId, token } : null;
+    },
+  );
+  router.subscribe(`onBeforeLoad`, ({ toLocation }) => {
+    flowTelemetry.beginNavigation(toLocation.state.__TSR_key ?? toLocation.href);
+  });
+  router.subscribe(`onResolved`, ({ toLocation }) => {
+    try {
+      const visit = flowTelemetry.commitNavigation(
+        toLocation.state.__TSR_key ?? toLocation.href,
+        getToken() ? getAccountId() : null,
+        pageVisitRoute(router.state.matches, router.routesById),
+      );
+      if (visit) visits.enqueue(visit);
+    } catch {
+      return;
+    }
+  });
+  return router;
 }
 
 declare module '@tanstack/react-router' {

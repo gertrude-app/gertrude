@@ -13,6 +13,7 @@ struct Context: ResolverContext {
   let dashboardUrl: String
   let ipAddress: String?
   let telemetry: TelemetryBag
+  var accountFlow: AccountFlowContext?
 
   @Dependency(\.db) var db
   @Dependency(\.env) var env
@@ -133,7 +134,7 @@ enum PairQLRoute: Equatable, RouteResponder {
       return Response(status: .notFound)
     }
 
-    let ctx = Context(
+    var ctx = Context(
       requestId: req.id,
       dashboardUrl: req.dashboardUrl,
       ipAddress: req.ipAddress,
@@ -143,6 +144,9 @@ enum PairQLRoute: Equatable, RouteResponder {
     let start = Date()
     do {
       let route = try PairQLRoute.router.parse(requestData)
+      if case .account(.authed) = route {
+        ctx.accountFlow = AccountFlowContext(request: req)
+      }
       let output = try await PairQLRoute.respond(to: route, in: ctx)
       let duration = Date().timeIntervalSince(start)
       logOperation(route, req, duration)
@@ -286,6 +290,7 @@ private func recordTelemetry(
 ) {
   let operation = request.parameters.get("operation") ?? ""
   let durationMs = Int(Date().timeIntervalSince(start) * 1000)
+  let flow = context.telemetry.parentId == nil ? nil : context.accountFlow
   let row = RouteTelemetry(
     kind: "pairql",
     requestId: context.requestId,
@@ -301,6 +306,14 @@ private func recordTelemetry(
     userAgent: request.headers.first(name: .userAgent).map(truncateUserAgent),
     numRequestBytes: request.body.data?.readableBytes,
     numResponseBytes: numResponseBytes,
+    accountSessionId: flow?.sessionId,
+    accountPageVisitId: flow?.pageVisitId,
+    requestStartedAt: start,
+    accountRequestKind: flow?.requestKind,
+    accountRequestGroupId: flow?.groupId,
+    accountRequestAttempt: flow?.attempt,
+    accountClientTimestamp: flow?.clientTimestamp,
+    accountClientSequence: flow?.sequence,
   )
   Task {
     do {

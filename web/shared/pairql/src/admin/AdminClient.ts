@@ -34,6 +34,26 @@ export default class AdminClient extends Client<Auth> {
     return this.query<P.DeleteParent.Output>(input, `DeleteParent`, `superAdmin`);
   };
 
+  public getAccountSessionTimeline = (
+    input: P.GetAccountSessionTimeline.Input,
+  ): Promise<Result<P.GetAccountSessionTimeline.Output>> => {
+    return this.query<P.GetAccountSessionTimeline.Output>(
+      input,
+      `GetAccountSessionTimeline`,
+      `superAdmin`,
+    );
+  };
+
+  public getAccountSessions = (
+    input: P.GetAccountSessions.Input,
+  ): Promise<Result<P.GetAccountSessions.Output>> => {
+    return this.query<P.GetAccountSessions.Output>(
+      input,
+      `GetAccountSessions`,
+      `superAdmin`,
+    );
+  };
+
   public getIdentifiedAppsForAdmin = (
     input: P.GetIdentifiedAppsForAdmin.Input,
   ): Promise<Result<P.GetIdentifiedAppsForAdmin.Output>> => {

@@ -11,6 +11,10 @@ struct RouteTelemetry: Codable, Sendable {
     case notFound = "not_found"
   }
 
+  enum RequestKind: String, Codable, Sendable {
+    case query, background, mutation, navigation, preload, unscoped
+  }
+
   var id: Id
   var kind: String
   var requestId: String
@@ -26,6 +30,14 @@ struct RouteTelemetry: Codable, Sendable {
   var userAgent: String?
   var numRequestBytes: Int?
   var numResponseBytes: Int?
+  var accountSessionId: UUID?
+  var accountPageVisitId: UUID?
+  var requestStartedAt: Date?
+  var accountRequestKind: RequestKind?
+  var accountRequestGroupId: UUID?
+  var accountRequestAttempt: Int?
+  var accountClientTimestamp: Date?
+  var accountClientSequence: Int?
   var createdAt = Date()
 
   init(
@@ -44,6 +56,14 @@ struct RouteTelemetry: Codable, Sendable {
     userAgent: String? = nil,
     numRequestBytes: Int? = nil,
     numResponseBytes: Int? = nil,
+    accountSessionId: UUID? = nil,
+    accountPageVisitId: UUID? = nil,
+    requestStartedAt: Date? = nil,
+    accountRequestKind: RequestKind? = nil,
+    accountRequestGroupId: UUID? = nil,
+    accountRequestAttempt: Int? = nil,
+    accountClientTimestamp: Date? = nil,
+    accountClientSequence: Int? = nil,
   ) {
     self.id = id
     self.kind = kind
@@ -60,5 +80,13 @@ struct RouteTelemetry: Codable, Sendable {
     self.userAgent = userAgent
     self.numRequestBytes = numRequestBytes
     self.numResponseBytes = numResponseBytes
+    self.accountSessionId = accountSessionId
+    self.accountPageVisitId = accountPageVisitId
+    self.requestStartedAt = requestStartedAt
+    self.accountRequestKind = accountRequestKind
+    self.accountRequestGroupId = accountRequestGroupId
+    self.accountRequestAttempt = accountRequestAttempt
+    self.accountClientTimestamp = accountClientTimestamp
+    self.accountClientSequence = accountClientSequence
   }
 }

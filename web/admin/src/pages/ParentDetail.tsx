@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import type { T } from '@shared/pairql/admin';
 import client from '../api/client';
+import AccountSessions from '../components/AccountSessions';
 import { StatusBadge } from '../components/Badge';
 import { CopyButton, CopyLinkButton } from '../components/CopyButton';
 import ErrorState from '../components/ErrorState';
@@ -57,6 +58,8 @@ const ParentDetail: React.FC = () => {
   const [deleteReason, setDeleteReason] = useState(``);
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
+  const [activityTab, setActivityTab] = useState<`sessions` | `requests`>(`sessions`);
+  const [activityVersion, setActivityVersion] = useState(0);
   const [telemetry, setTelemetry] = useState<TelemetryRow[] | null>(null);
   const [telemetryError, setTelemetryError] = useState<string | null>(null);
   const [telemetryHours, setTelemetryHours] = useState(24);
@@ -86,6 +89,9 @@ const ParentDetail: React.FC = () => {
 
   useEffect(() => {
     if (!id) return;
+    if (activityTab !== `requests`) return;
+    setTelemetry(null);
+    setTelemetryError(null);
     let cancelled = false;
     const fetchTelemetry = async (): Promise<void> => {
       const result = await client.getParentRecentTelemetry({
@@ -106,7 +112,7 @@ const ParentDetail: React.FC = () => {
     return () => {
       cancelled = true;
     };
-  }, [id, telemetryHours]);
+  }, [id, telemetryHours, activityTab, activityVersion]);
 
   if (loading) {
     return <LoadingState context="parent details" />;
@@ -484,10 +490,7 @@ const ParentDetail: React.FC = () => {
                 <MonitorIcon className="w-5 h-5 text-indigo-600" />
               </div>
               <h2 className="font-display font-semibold text-slate-900 text-xl">
-                Recent API Activity
-                <span className="ml-2 text-sm font-normal text-slate-500">
-                  ({telemetry?.length ?? 0})
-                </span>
+                Activity
               </h2>
             </div>
             <div className="flex items-center gap-2">
@@ -504,23 +507,95 @@ const ParentDetail: React.FC = () => {
                   {r.label}
                 </button>
               ))}
-              <label className="flex items-center gap-2 text-xs text-slate-600 cursor-pointer select-none ml-2">
-                <input
-                  type="checkbox"
-                  checked={telemetryErrorsOnly}
-                  onChange={(e) => setTelemetryErrorsOnly(e.target.checked)}
-                  className="rounded border-slate-300 text-slate-900 focus:ring-slate-900"
-                />
-                Errors only
-              </label>
+              <button
+                onClick={() => setActivityVersion((version) => version + 1)}
+                className="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200"
+              >
+                Refresh
+              </button>
+              {activityTab === `requests` && (
+                <label className="flex items-center gap-2 text-xs text-slate-600 cursor-pointer select-none ml-2">
+                  <input
+                    type="checkbox"
+                    checked={telemetryErrorsOnly}
+                    onChange={(e) => setTelemetryErrorsOnly(e.target.checked)}
+                    className="rounded border-slate-300 text-slate-900 focus:ring-slate-900"
+                  />
+                  Errors only
+                </label>
+              )}
             </div>
           </div>
         </div>
         <div className="p-4 sm:p-6">
-          {telemetryError ? (
-            <p className="text-sm text-red-600">{telemetryError}</p>
-          ) : (
-            <TelemetryTable rows={telemetry} errorsOnly={telemetryErrorsOnly} />
+          <div
+            role="tablist"
+            aria-label="Activity views"
+            className="mb-5 flex gap-2 border-b border-slate-200 pb-3"
+          >
+            {(
+              [
+                { id: `sessions`, label: `Account sessions` },
+                { id: `requests`, label: `API requests` },
+              ] as const
+            ).map((tab) => (
+              <button
+                key={tab.id}
+                id={`activity-tab-${tab.id}`}
+                role="tab"
+                aria-selected={activityTab === tab.id}
+                aria-controls={`activity-panel-${tab.id}`}
+                tabIndex={activityTab === tab.id ? 0 : -1}
+                onKeyDown={(event) => {
+                  if (![`ArrowLeft`, `ArrowRight`, `Home`, `End`].includes(event.key))
+                    return;
+                  event.preventDefault();
+                  const next =
+                    event.key === `Home`
+                      ? `sessions`
+                      : event.key === `End`
+                        ? `requests`
+                        : tab.id === `sessions`
+                          ? `requests`
+                          : `sessions`;
+                  setActivityTab(next);
+                  document.getElementById(`activity-tab-${next}`)?.focus();
+                }}
+                onClick={() => setActivityTab(tab.id)}
+                className={`rounded-lg px-4 py-2 text-sm font-medium ${activityTab === tab.id ? `bg-indigo-600 text-white` : `text-slate-600 hover:bg-slate-100`}`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+          <div
+            id="activity-panel-sessions"
+            role="tabpanel"
+            aria-labelledby="activity-tab-sessions"
+            hidden={activityTab !== `sessions`}
+          >
+            <AccountSessions
+              key={`${id}:${telemetryHours}:${activityVersion}`}
+              accountOwnerId={data.id}
+              sinceHours={telemetryHours}
+            />
+          </div>
+          {activityTab === `requests` && (
+            <div
+              id="activity-panel-requests"
+              role="tabpanel"
+              aria-labelledby="activity-tab-requests"
+            >
+              <p className="mb-3 text-xs text-slate-500">
+                Latest {telemetry?.length ?? 0} API requests across all apps (up to 100).
+                Account sessions provide the paginated website timeline.
+              </p>
+              {telemetryError ? (
+                <p className="text-sm text-red-600">{telemetryError}</p>
+              ) : (
+                <TelemetryTable rows={telemetry} errorsOnly={telemetryErrorsOnly} />
+              )}
+            </div>
           )}
         </div>
       </section>
