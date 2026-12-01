@@ -129,6 +129,7 @@ extension Configure {
     app.migrations.add(AddParentSetupApps())
     app.migrations.add(AddStripeSubscriptionCancelAt())
     app.migrations.add(AddClaimLinkOpens())
+    app.migrations.add(RemoveParentAccountSiteBeta())
   }
 }
 
