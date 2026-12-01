@@ -3,10 +3,12 @@ import cx from 'clsx';
 import { ClockIcon } from 'lucide-react';
 import React from 'react';
 import type { Schedule } from '#/components/types';
+import type { ScheduleLabels } from '#/components/utils';
 import {
   dayEntries,
   formatSchedule,
   inputValueToTimeOfDay,
+  keychainScheduleLabels,
   timeOfDayToInputValue,
 } from '#/components/utils';
 
@@ -14,6 +16,7 @@ export type ScheduleButtonProps = {
   schedule?: Schedule;
   setSchedule: (schedule?: Schedule) => void;
   defaultOpen?: boolean;
+  labels?: ScheduleLabels;
 };
 
 type DayKey = keyof Schedule[`days`];
@@ -36,6 +39,7 @@ export const defaultSchedule: Schedule = {
 export const ScheduleEditor: React.FC<ScheduleButtonProps> = ({
   schedule,
   setSchedule,
+  labels = keychainScheduleLabels,
 }) => {
   const editableSchedule = schedule ?? defaultSchedule;
   const selectedDayCount = dayEntries.filter(
@@ -84,7 +88,7 @@ export const ScheduleEditor: React.FC<ScheduleButtonProps> = ({
                   : `text-stone-600 hover:bg-stone-200/70 border-transparent`,
               )}
             >
-              {type === `active` ? `Active` : `Inactive`}
+              {labels[type]}
             </button>
           ))}
         </div>
@@ -132,7 +136,7 @@ export const ScheduleEditor: React.FC<ScheduleButtonProps> = ({
       <Divider />
       <HStack justify="between" gap={3}>
         <Text variant="captionMuted" className="min-w-0">
-          {formatSchedule(editableSchedule)}
+          {formatSchedule(editableSchedule, labels)}
         </Text>
         {schedule && (
           <Button
@@ -153,6 +157,7 @@ const ScheduleButton: React.FC<ScheduleButtonProps> = ({
   schedule,
   setSchedule,
   defaultOpen,
+  labels,
 }) => (
   <DropdownMenu
     contentClassName="w-82"
@@ -163,7 +168,7 @@ const ScheduleButton: React.FC<ScheduleButtonProps> = ({
       </Button>
     }
   >
-    <ScheduleEditor schedule={schedule} setSchedule={setSchedule} />
+    <ScheduleEditor schedule={schedule} setSchedule={setSchedule} labels={labels} />
   </DropdownMenu>
 );
 

@@ -90,8 +90,28 @@ const formatScheduleDays = (days: Schedule[`days`]): string => {
   return formatList(selectedDays);
 };
 
-export function formatSchedule(schedule: Schedule): string {
-  const scheduleType = schedule.type === `active` ? `Active` : `Inactive`;
+export type ScheduleLabels = Record<Schedule[`type`], string>;
+
+export const keychainScheduleLabels: ScheduleLabels = {
+  active: `Active`,
+  inactive: `Inactive`,
+};
+
+export const blockedAppScheduleLabels: ScheduleLabels = {
+  active: `Blocked`,
+  inactive: `Allowed`,
+};
+
+export const unrestrictedAppScheduleLabels: ScheduleLabels = {
+  active: `Online`,
+  inactive: `Offline`,
+};
+
+export function formatSchedule(
+  schedule: Schedule,
+  labels: ScheduleLabels = keychainScheduleLabels,
+): string {
+  const scheduleType = labels[schedule.type];
   const days = formatScheduleDays(schedule.days);
   const dayPrefix = days === `every day` ? days : `on ${days}`;
 

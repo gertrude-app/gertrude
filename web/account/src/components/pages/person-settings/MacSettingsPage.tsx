@@ -53,9 +53,11 @@ import CustomAlwaysBlockedRules from '#/components/person-settings/CustomAlwaysB
 import PersonSettingsExpandableSection from '#/components/person-settings/PersonSettingsExpandableSection';
 import SettingsRow from '#/components/person-settings/SettingsRow';
 import {
+  blockedAppScheduleLabels,
   formatTime,
   inputValueToTimeOfDay,
   timeOfDayToInputValue,
+  unrestrictedAppScheduleLabels,
 } from '#/components/utils';
 
 interface Props {
@@ -692,6 +694,7 @@ const AppsSettings: React.FC<AppsSettingsProps> = ({
                       appIconUrl: app.appIconUrl,
                       schedule: app.schedule,
                     }}
+                    scheduleLabels={blockedAppScheduleLabels}
                     setSchedule={(schedule) =>
                       dispatch({
                         type: `blockedAppScheduleChanged`,
@@ -743,6 +746,7 @@ const AppsSettings: React.FC<AppsSettingsProps> = ({
                       appIconUrl: app.appIconUrl,
                       schedule: app.schedule,
                     }}
+                    scheduleLabels={unrestrictedAppScheduleLabels}
                     ineffective={isAlwaysBlocked(app.scope)}
                     statusLabel="Unrestricted Internet"
                     setSchedule={(schedule) =>
@@ -769,6 +773,7 @@ const AppsSettings: React.FC<AppsSettingsProps> = ({
                       appIconUrl: app.appIconUrl,
                       schedule: app.schedule,
                     }}
+                    scheduleLabels={unrestrictedAppScheduleLabels}
                     sourceLabel={app.keychainName}
                     ineffective={isAlwaysBlocked(app.scope)}
                     statusLabel="Unrestricted Internet"
