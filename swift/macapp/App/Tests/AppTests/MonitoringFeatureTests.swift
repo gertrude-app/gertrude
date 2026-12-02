@@ -875,7 +875,7 @@ final class ScreenshotTimerControllerTests: XCTestCase {
   @MainActor
   func testFirstFiresAfterIntervalThenPeriodicallyUntilStopped() async {
     let scheduler = DispatchQueue.test
-    let controller = ScreenshotTimerController()
+    let controller = ScreenshotTimerController(randomFraction: { 0.5 })
     let fires = LockIsolated(0)
     let running = Task {
       await controller.reconfigure(
@@ -910,7 +910,7 @@ final class ScreenshotTimerControllerTests: XCTestCase {
   @MainActor
   func testRapidSameIntervalReconfiguresKeepExactlyOneTimer() async {
     let scheduler = DispatchQueue.test
-    let controller = ScreenshotTimerController()
+    let controller = ScreenshotTimerController(randomFraction: { 0.5 })
     let fires = LockIsolated(0)
     let flurry = (1 ... 10).map { _ in
       Task {
@@ -941,7 +941,7 @@ final class ScreenshotTimerControllerTests: XCTestCase {
   @MainActor
   func testReconfigureToNewIntervalReplacesTimerWithNoOverlap() async {
     let scheduler = DispatchQueue.test
-    let controller = ScreenshotTimerController()
+    let controller = ScreenshotTimerController(randomFraction: { 0.5 })
     let fires = LockIsolated(0)
     let first = Task {
       await controller.reconfigure(
@@ -983,7 +983,7 @@ final class ScreenshotTimerControllerTests: XCTestCase {
   func testStopRacingReconfigureLeavesNoOrphanTimer() async {
     for _ in 0 ..< 25 {
       let scheduler = DispatchQueue.test
-      let controller = ScreenshotTimerController()
+      let controller = ScreenshotTimerController(randomFraction: { 0.5 })
       let fires = LockIsolated(0)
 
       let r0 = Task {
@@ -1013,5 +1013,63 @@ final class ScreenshotTimerControllerTests: XCTestCase {
       s.cancel()
       r1.cancel()
     }
+  }
+
+  @MainActor
+  func testEachGapUsesAFreshRandomDelay() async {
+    let scheduler = DispatchQueue.test
+    let fractions = LockIsolated([0.0, 1.0, 0.25])
+    let controller = ScreenshotTimerController(randomFraction: {
+      fractions.withValue { $0.isEmpty ? 0.5 : $0.removeFirst() }
+    })
+    let fires = LockIsolated(0)
+    let running = Task {
+      await controller.reconfigure(
+        intervalSec: 60,
+        scheduler: scheduler.eraseToAnyScheduler(),
+      ) { fires.withValue { $0 += 1 } }
+    }
+    await Task.repeatYield()
+
+    await scheduler.advance(by: .seconds(29))
+    await Task.repeatYield()
+    expect(fires).toEqual(0)
+
+    await scheduler.advance(by: .seconds(1)) // 30s gap
+    await Task.repeatYield()
+    expect(fires).toEqual(1)
+
+    await scheduler.advance(by: .seconds(89))
+    await Task.repeatYield()
+    expect(fires).toEqual(1)
+
+    await scheduler.advance(by: .seconds(1)) // 90s gap
+    await Task.repeatYield()
+    expect(fires).toEqual(2)
+
+    await scheduler.advance(by: .seconds(45)) // 45s gap
+    await Task.repeatYield()
+    expect(fires).toEqual(3)
+
+    await controller.stop()
+    running.cancel()
+  }
+
+  func testDelayRangeIsHalfToOneAndAHalfTimesAverage() {
+    expect(screenshotDelaySec(avgSec: 60, fraction: 0)).toEqual(30)
+    expect(screenshotDelaySec(avgSec: 60, fraction: 0.5)).toEqual(60)
+    expect(screenshotDelaySec(avgSec: 60, fraction: 1)).toEqual(90)
+    expect(screenshotDelaySec(avgSec: 20, fraction: 0)).toEqual(10)
+    expect(screenshotDelaySec(avgSec: 20, fraction: 1)).toEqual(30)
+  }
+
+  func testDelayRangeNarrowsToStayCenteredAboveTenSecondFloor() {
+    expect(screenshotDelaySec(avgSec: 16, fraction: 0)).toEqual(10)
+    expect(screenshotDelaySec(avgSec: 16, fraction: 0.5)).toEqual(16)
+    expect(screenshotDelaySec(avgSec: 16, fraction: 1)).toEqual(22)
+    expect(screenshotDelaySec(avgSec: 10, fraction: 0)).toEqual(10)
+    expect(screenshotDelaySec(avgSec: 10, fraction: 1)).toEqual(10)
+    expect(screenshotDelaySec(avgSec: 5, fraction: 0)).toEqual(5)
+    expect(screenshotDelaySec(avgSec: 5, fraction: 1)).toEqual(5)
   }
 }
