@@ -167,10 +167,22 @@ private final class ScreenshotFloor: @unchecked Sendable {
   }
 }
 
+func screenshotDelaySec(avgSec: Int, fraction: Double) -> Double {
+  let avg = Double(avgSec)
+  let lower = min(avg, max(minScreenshotIntervalSec, avg / 2))
+  let upper = avg * 2 - lower
+  return lower + (upper - lower) * fraction
+}
+
 actor ScreenshotTimerController {
   private var task: Task<Void, Never>?
   private var currentIntervalSec: Int?
   private var generation = 0
+  private let randomFraction: @Sendable () -> Double
+
+  init(randomFraction: @escaping @Sendable () -> Double = { Double.random(in: 0 ... 1) }) {
+    self.randomFraction = randomFraction
+  }
 
   func reconfigure(
     intervalSec: Int,
@@ -188,9 +200,15 @@ actor ScreenshotTimerController {
       return
     }
     self.currentIntervalSec = intervalSec
-    let ticks = scheduler.timer(interval: .seconds(intervalSec))
+    let randomFraction = self.randomFraction
     let task = Task {
-      for await _ in ticks {
+      while !Task.isCancelled {
+        let delaySec = screenshotDelaySec(avgSec: intervalSec, fraction: randomFraction())
+        do {
+          try await scheduler.sleep(for: .milliseconds(Int(delaySec * 1000)))
+        } catch {
+          return
+        }
         await fire()
       }
     }
@@ -220,7 +238,9 @@ extension DependencyValues {
 
 private enum ScreenshotTimerControllerKey: DependencyKey {
   static let liveValue = ScreenshotTimerController()
-  static var testValue: ScreenshotTimerController { ScreenshotTimerController() }
+  static var testValue: ScreenshotTimerController {
+    ScreenshotTimerController(randomFraction: { 0.5 })
+  }
 }
 
 actor ScreenshotBuffer {
